@@ -16,6 +16,8 @@ ignore = [
     # Tooling and external integrations
     ".devcontainer/",
     ".github/",
+    ".agents/",
+    ".codex/",
     ".claude/",
     ".superpowers/",
     ".worktrees/",
