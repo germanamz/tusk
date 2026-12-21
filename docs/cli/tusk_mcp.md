@@ -56,16 +56,16 @@ tusk mcp [flags]
 ### Options
 
 ```
-      --addr string        SSE listen address (loopback by default; only used when --transport sse) (default "127.0.0.1:8765")
-  -h, --help               help for mcp
-      --transport string   transport: stdio | sse (default "stdio")
+      --addr string         SSE listen address (loopback by default; only used when --transport sse) (default "127.0.0.1:8765")
+  -h, --help[=true|false]   help for mcp
+      --transport string    transport: stdio | sse (default "stdio")
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO

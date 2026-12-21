@@ -58,17 +58,17 @@ tusk init [flags]
 ### Options
 
 ```
-      --claude        also install the Claude Code plugin (see tusk claude install)
-  -h, --help          help for init
-      --name string   workspace name written into tusk.toml (default "my-brain")
-      --no-adopt      leave markdown without a type: out of the index instead of indexing it as notes
+      --claude[=true|false]     also install the Claude Code plugin (see tusk claude install)
+  -h, --help[=true|false]       help for init
+      --name string             workspace name written into tusk.toml (default "my-brain")
+      --no-adopt[=true|false]   leave markdown without a type: out of the index instead of indexing it as notes
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO

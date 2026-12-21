@@ -51,15 +51,15 @@ tusk reload [flags]
 ### Options
 
 ```
-  -h, --help      help for reload
-      --reindex   synchronously reindex after reloading the manifest
+  -h, --help[=true|false]      help for reload
+      --reindex[=true|false]   synchronously reindex after reloading the manifest
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO

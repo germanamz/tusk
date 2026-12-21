@@ -42,17 +42,17 @@ tusk claude install [flags]
 ### Options
 
 ```
-      --bin string      tusk binary the plugin runs (default "tusk")
-      --force           replace a .claude/skills/tusk folder tusk did not write
-  -h, --help            help for install
-      --keep-mcp-json   leave a .mcp.json tusk server in place
+      --bin string                   tusk binary the plugin runs (default "tusk")
+      --force[=true|false]           replace a .claude/skills/tusk folder tusk did not write
+  -h, --help[=true|false]            help for install
+      --keep-mcp-json[=true|false]   leave a .mcp.json tusk server in place
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO

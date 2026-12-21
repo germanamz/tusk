@@ -44,17 +44,17 @@ tusk web [flags]
 ### Options
 
 ```
-      --addr string   loopback listen address (default "127.0.0.1:7373")
-  -h, --help          help for web
-      --open          open the browser automatically at startup
-      --view string   initial view to open: graph|read (default "graph")
+      --addr string         loopback listen address (default "127.0.0.1:7373")
+  -h, --help[=true|false]   help for web
+      --open[=true|false]   open the browser automatically at startup
+      --view string         initial view to open: graph|read (default "graph")
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO

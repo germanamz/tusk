@@ -38,17 +38,17 @@ tusk edge remove [flags]
 ### Options
 
 ```
-  -h, --help            help for remove
-      --source string   source node id
-      --target string   target node id
-      --type string     edge type
+  -h, --help[=true|false]   help for remove
+      --source string       source node id
+      --target string       target node id
+      --type string         edge type
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO

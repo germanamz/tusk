@@ -60,21 +60,21 @@ tusk node get <node-id> [flags]
 ### Options
 
 ```
-      --direction string   keep only in or out edges (implies --include edges)
-      --edge-type string   keep only edges of this type (implies --include edges)
-      --fields strings     keep only these fields (comma-separated; properties.<name> for one property)
-      --format string      output format: compact|json (default: compact for TTY, json otherwise)
-  -h, --help               help for get
-      --include strings    expand returned shape: body|edges|properties|paths (comma-separated; paths lists the workspace paths the page names)
-      --json               emit structured JSON (sugar for --format json)
-      --sub-units          list sub-unit edges as stored instead of folded onto their file (implies --include edges)
+      --direction string         keep only in or out edges (implies --include edges)
+      --edge-type string         keep only edges of this type (implies --include edges)
+      --fields strings           keep only these fields (comma-separated; properties.<name> for one property)
+      --format string            output format: compact|json (default: compact for TTY, json otherwise)
+  -h, --help[=true|false]        help for get
+      --include strings          expand returned shape: body|edges|properties|paths (comma-separated; paths lists the workspace paths the page names)
+      --json[=true|false]        emit structured JSON (sugar for --format json)
+      --sub-units[=true|false]   list sub-unit edges as stored instead of folded onto their file (implies --include edges)
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO

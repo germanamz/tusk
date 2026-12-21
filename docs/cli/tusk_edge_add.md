@@ -49,17 +49,17 @@ tusk edge add [flags]
 ### Options
 
 ```
-  -h, --help            help for add
-      --source string   source node id (workspace-relative path without extension)
-      --target string   target node id
-      --type string     edge type (must be declared in tusk.toml)
+  -h, --help[=true|false]   help for add
+      --source string       source node id (workspace-relative path without extension)
+      --target string       target node id
+      --type string         edge type (must be declared in tusk.toml)
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO
