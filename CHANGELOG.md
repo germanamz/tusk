@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.11.0](https://github.com/germanamz/tusk/compare/v2.10.0...v2.11.0) (2026-12-21)
+
+
+### Features
+
+* **codex:** add Tusk vault plugin and migrate project skills to .agents ([#890](https://github.com/germanamz/tusk/issues/890)) ([777f8ce](https://github.com/germanamz/tusk/commit/777f8ce72ecc1978c731b70fac1681d121bb21a4))
+* **typepacks:** let type packs carry doctor rules ([#878](https://github.com/germanamz/tusk/issues/878)) ([37eda9d](https://github.com/germanamz/tusk/commit/37eda9d6396d84681bdfc6e258a98f9462e11c1b))
+
 ## [2.10.0](https://github.com/germanamz/tusk/compare/v2.9.2...v2.10.0) (2026-11-05)
 
 
