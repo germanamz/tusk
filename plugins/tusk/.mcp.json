@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "tusk": {
+      "command": "tusk",
+      "args": ["mcp"]
+    }
+  }
+}

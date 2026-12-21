@@ -23,7 +23,7 @@ Pure libraries are allowed in core: goldmark, yaml.v3, BurntSushi/toml, x/net/ht
 
 ## Hard invariants (checked)
 
-Run from the repo root: `go run .claude/skills/clean-hex/check_boundaries.go`
+Run from the repo root: `go run .agents/skills/clean-hex/check_boundaries.go`
 
 1. Core MUST NOT import technology (`database/sql`, `net/http`, `os/exec`, cobra, mcp-go, fsnotify, flock, uuid, rand) or an adapter package.
 2. Core MUST NOT call `time.Now`/`Since`/`Until`, `os.Getenv`/`LookupEnv`, or `os`/`filepath` file-system functions. That includes a zero-value fallback such as `if now.IsZero() { now = time.Now() }`.
@@ -87,7 +87,7 @@ Tests pass a fixed `Now`. The same shape works for env vars and secrets: the roo
 
 - [ ] Placement step stated, and the diff touches only the packages it named.
 - [ ] Red first: each new behaviour's test was run and seen failing for the right reason before the fix (quote the failure). It passes now.
-- [ ] `go run .claude/skills/clean-hex/check_boundaries.go` prints `ok`, and any SHRINK/CLEARED lines are applied.
+- [ ] `go run .agents/skills/clean-hex/check_boundaries.go` prints `ok`, and any SHRINK/CLEARED lines are applied.
 - [ ] `make test`, `make vet` and `make lint` are clean, and `go test -race` passes on the touched packages.
 - [ ] No existing test or assertion was deleted, skipped or changed to match the output.
 - [ ] Each new port has a doc comment and a fake. Each new adapter has a `role` line and a contract test.

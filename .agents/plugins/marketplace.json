@@ -1,0 +1,12 @@
+{
+  "name": "tusk",
+  "interface": { "displayName": "Tusk" },
+  "plugins": [
+    {
+      "name": "tusk",
+      "source": { "source": "local", "path": "./plugins/tusk" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

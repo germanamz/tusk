@@ -8,8 +8,8 @@
 //
 // Run from the repository root:
 //
-//	go run .claude/skills/clean-hex/check_boundaries.go
-//	go run .claude/skills/clean-hex/check_boundaries.go -dump
+//	go run .agents/skills/clean-hex/check_boundaries.go
+//	go run .agents/skills/clean-hex/check_boundaries.go -dump
 //
 // -dump prints the debt lines that match the tree as it is now. Use it to see
 // where the debt stands, never to absorb a new violation into the baseline.
@@ -30,7 +30,7 @@ import (
 	"strings"
 )
 
-const configPath = ".claude/skills/clean-hex/boundaries.txt"
+const configPath = ".agents/skills/clean-hex/boundaries.txt"
 
 // technologyImports are the imports that talk to the outside world or bind a
 // package to a delivery framework. A prefix ending in "/" matches every

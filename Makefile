@@ -3,7 +3,7 @@ BUILD_DIR := bin
 GO := go
 GOFLAGS := -v
 
-.PHONY: all build clean test test-race vet lint fmt help docs web frontend claude-plugin-check \
+.PHONY: all build clean test test-race vet lint fmt help docs web frontend claude-plugin-check codex-plugin-check \
         devcontainer-up devcontainer-rebuild devcontainer-shell \
         devcontainer-stop devcontainer-down devcontainer-nuke
 
@@ -67,6 +67,10 @@ claude-plugin-check: build
 	  claude plugin validate $$plugin && claude plugin test $$plugin; \
 	  status=$$?; rm -rf $$scratch; exit $$status
 
+# Exercise the installed plugin through Codex in a temporary vault.
+codex-plugin-check: build
+	node plugins/check-codex.mjs
+
 help:
 	@echo "v1 Make targets:"
 	@echo "  build             — compile the tusk binary (stub until Plan 1b)"
@@ -77,6 +81,7 @@ help:
 	@echo "  fmt               — run gofmt across the tree"
 	@echo "  docs              — regenerate man pages, the markdown CLI reference and llms-full.txt"
 	@echo "  claude-plugin-check — validate and test the Claude Code plugin (needs the claude CLI)"
+	@echo "  codex-plugin-check — test the Codex plugin (needs Codex CLI and Node.js)"
 	@echo "  clean             — remove build artifacts"
 	@echo "  web               — build the unified web frontend into internal/webapp/dist"
 	@echo "  frontend          — build all committed frontend dists (web)"
