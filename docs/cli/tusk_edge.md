@@ -61,14 +61,14 @@ Use "tusk edge list" with --from/--to/--type to filter.
 ### Options
 
 ```
-  -h, --help   help for edge
+  -h, --help[=true|false]   help for edge
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO

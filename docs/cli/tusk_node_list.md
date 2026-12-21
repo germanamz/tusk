@@ -75,21 +75,21 @@ tusk node list [filter] [flags]
 ### Options
 
 ```
-      --fields strings    keep only these fields of each row (comma-separated; properties.<name> for one property)
-      --format string     output format: compact|json (default: tab-aligned table; with --include/--fields, compact for TTY and json when piped)
-  -h, --help              help for list
-      --include strings   expand rows: body|edges|properties|paths (comma-separated)
-      --json              emit structured JSON (sugar for --format json)
-      --skip int          skip the first M rows (requires --take)
-      --sort string       sort spec, e.g., +priority,-due,+modified
-      --take int          limit results to N rows
+      --fields strings      keep only these fields of each row (comma-separated; properties.<name> for one property)
+      --format string       output format: compact|json (default: tab-aligned table; with --include/--fields, compact for TTY and json when piped)
+  -h, --help[=true|false]   help for list
+      --include strings     expand rows: body|edges|properties|paths (comma-separated)
+      --json[=true|false]   emit structured JSON (sugar for --format json)
+      --skip int            skip the first M rows (requires --take)
+      --sort string         sort spec, e.g., +priority,-due,+modified
+      --take int            limit results to N rows
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO

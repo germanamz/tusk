@@ -153,32 +153,32 @@ tusk query <filter> [flags]
 ### Options
 
 ```
-      --count                 print how many nodes match instead of the rows (ignores --take, --skip and --sort)
-      --explain               include a per-row score trace: cosine and final, plus lexical, title, graph/distance and weight when the ranking computed them
-      --fields strings        keep only these fields of each row (comma-separated; properties.<name> for one property)
-      --format string         output format: compact|json (default: tab-aligned table; with --include/--fields, compact for TTY and json when piped)
-      --graph-edges strings   comma-separated edge-type names used by the graph expander; omit to inherit manifest
-      --graph-expand          enable graph-expanded retrieval for this call (overrides [query.graph-expansion] enabled=false)
-      --graph-weight float    per-hop weight applied to expanded candidates in [0,1]; omit to inherit manifest (default inherit)
-      --group-by string       count matches per value of type or a property (implies --count)
-  -h, --help                  help for query
-      --hops int              graph-expansion BFS depth (1 or 2; omit to inherit manifest)
-      --include strings       expand rows: body|edges|properties|units|paths (comma-separated; units lists each file's sub-units, paths the workspace paths each page names)
-      --json                  emit structured JSON (sugar for --format json)
-      --max-units int         keep at most N matched units per file (0 = all); units_total reports the count before the cut
-      --min-score float       drop semantic results below this similarity score (default 0 = no filter; MCP tusk_query defaults to 0.5). When graph expansion is active, this filters the blended final score, not the bare cosine.
-      --no-graph-expand       disable graph-expanded retrieval for this call (beats [query.graph-expansion] enabled=true)
-      --semantic string       rank results by cosine similarity to this query string (requires [embeddings] in tusk.toml)
-      --skip int              skip the first M rows (requires --take)
-      --sort string           sort spec, e.g., +priority,-due,+modified
-      --take int              limit results to N rows
+      --count[=true|false]             print how many nodes match instead of the rows (ignores --take, --skip and --sort)
+      --explain[=true|false]           include a per-row score trace: cosine and final, plus lexical, title, graph/distance and weight when the ranking computed them
+      --fields strings                 keep only these fields of each row (comma-separated; properties.<name> for one property)
+      --format string                  output format: compact|json (default: tab-aligned table; with --include/--fields, compact for TTY and json when piped)
+      --graph-edges strings            comma-separated edge-type names used by the graph expander; omit to inherit manifest
+      --graph-expand[=true|false]      enable graph-expanded retrieval for this call (overrides [query.graph-expansion] enabled=false)
+      --graph-weight float             per-hop weight applied to expanded candidates in [0,1]; omit to inherit manifest (default inherit)
+      --group-by string                count matches per value of type or a property (implies --count)
+  -h, --help[=true|false]              help for query
+      --hops int                       graph-expansion BFS depth (1 or 2; omit to inherit manifest)
+      --include strings                expand rows: body|edges|properties|units|paths (comma-separated; units lists each file's sub-units, paths the workspace paths each page names)
+      --json[=true|false]              emit structured JSON (sugar for --format json)
+      --max-units int                  keep at most N matched units per file (0 = all); units_total reports the count before the cut
+      --min-score float                drop semantic results below this similarity score (default 0 = no filter; MCP tusk_query defaults to 0.5). When graph expansion is active, this filters the blended final score, not the bare cosine.
+      --no-graph-expand[=true|false]   disable graph-expanded retrieval for this call (beats [query.graph-expansion] enabled=true)
+      --semantic string                rank results by cosine similarity to this query string (requires [embeddings] in tusk.toml)
+      --skip int                       skip the first M rows (requires --take)
+      --sort string                    sort spec, e.g., +priority,-due,+modified
+      --take int                       limit results to N rows
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO

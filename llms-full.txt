@@ -1809,9 +1809,9 @@ CONFIGURATION
 ### Options
 
 ```
-  -h, --help            help for tusk
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -h, --help[=true|false]      help for tusk
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO
@@ -1864,14 +1864,14 @@ again after upgrading tusk to refresh the plugin.
 ### Options
 
 ```
-  -h, --help   help for claude
+  -h, --help[=true|false]   help for claude
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO
@@ -1925,15 +1925,15 @@ tusk claude context [flags]
 ### Options
 
 ```
-  -h, --help            help for context
-      --max-bytes int   override the block's byte budget ([context] max-bytes, default 16384)
+  -h, --help[=true|false]   help for context
+      --max-bytes int       override the block's byte budget ([context] max-bytes, default 16384)
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO
@@ -1984,17 +1984,17 @@ tusk claude install [flags]
 ### Options
 
 ```
-      --bin string      tusk binary the plugin runs (default "tusk")
-      --force           replace a .claude/skills/tusk folder tusk did not write
-  -h, --help            help for install
-      --keep-mcp-json   leave a .mcp.json tusk server in place
+      --bin string                   tusk binary the plugin runs (default "tusk")
+      --force[=true|false]           replace a .claude/skills/tusk folder tusk did not write
+  -h, --help[=true|false]            help for install
+      --keep-mcp-json[=true|false]   leave a .mcp.json tusk server in place
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO
@@ -2039,15 +2039,15 @@ tusk claude refs <path> [flags]
 ### Options
 
 ```
-  -h, --help      help for refs
-      --max int   list at most N pages (default 5)
+  -h, --help[=true|false]   help for refs
+      --max int             list at most N pages (default 5)
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO
@@ -2076,14 +2076,14 @@ tusk claude status [flags]
 ### Options
 
 ```
-  -h, --help   help for status
+  -h, --help[=true|false]   help for status
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO
@@ -2113,14 +2113,14 @@ tusk claude uninstall [flags]
 ### Options
 
 ```
-  -h, --help   help for uninstall
+  -h, --help[=true|false]   help for uninstall
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO
@@ -2173,17 +2173,17 @@ tusk context [flags]
 ### Options
 
 ```
-      --format string     output format: compact|json (default: compact digest; use --json to emit JSON)
-  -h, --help              help for context
-      --include strings   per-node include set for pinned + recent (default body,edges)
-      --json              emit structured JSON (sugar for --format json)
+      --format string       output format: compact|json (default: compact digest; use --json to emit JSON)
+  -h, --help[=true|false]   help for context
+      --include strings     per-node include set for pinned + recent (default body,edges)
+      --json[=true|false]   emit structured JSON (sugar for --format json)
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO
@@ -2326,18 +2326,18 @@ tusk doctor [flags]
 ### Options
 
 ```
-      --checks           run the [check.<name>] project commands in tusk.toml and report their findings
-      --fail-on string   exit 1 when an issue at this severity or worse is present: error, warning, or never (default "error")
-  -h, --help             help for doctor
-      --no-migrate       skip auto-migration of legacy __cli__/__mcp__ edge rows (diagnostic-only run)
-      --reindex          bring the index up to date with disk before checking (structural pass, no embedding)
+      --checks[=true|false]       run the [check.<name>] project commands in tusk.toml and report their findings
+      --fail-on string            exit 1 when an issue at this severity or worse is present: error, warning, or never (default "error")
+  -h, --help[=true|false]         help for doctor
+      --no-migrate[=true|false]   skip auto-migration of legacy __cli__/__mcp__ edge rows (diagnostic-only run)
+      --reindex[=true|false]      bring the index up to date with disk before checking (structural pass, no embedding)
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO
@@ -2407,14 +2407,14 @@ Use "tusk edge list" with --from/--to/--type to filter.
 ### Options
 
 ```
-  -h, --help   help for edge
+  -h, --help[=true|false]   help for edge
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO
@@ -2475,17 +2475,17 @@ tusk edge add [flags]
 ### Options
 
 ```
-  -h, --help            help for add
-      --source string   source node id (workspace-relative path without extension)
-      --target string   target node id
-      --type string     edge type (must be declared in tusk.toml)
+  -h, --help[=true|false]   help for add
+      --source string       source node id (workspace-relative path without extension)
+      --target string       target node id
+      --type string         edge type (must be declared in tusk.toml)
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO
@@ -2549,20 +2549,20 @@ tusk edge list [flags]
 ### Options
 
 ```
-      --format string   output format: compact|json (default: legacy table)
-      --from string     filter to edges originating from this source id
-  -h, --help            help for list
-      --json            emit structured JSON (sugar for --format json)
-      --sub-units       list the stored rows: one per section or paragraph that holds a link, plus each file's contains edges
-      --to string       filter to edges targeting this id
-      --type string     filter by edge type, or its inverse label
+      --format string            output format: compact|json (default: legacy table)
+      --from string              filter to edges originating from this source id
+  -h, --help[=true|false]        help for list
+      --json[=true|false]        emit structured JSON (sugar for --format json)
+      --sub-units[=true|false]   list the stored rows: one per section or paragraph that holds a link, plus each file's contains edges
+      --to string                filter to edges targeting this id
+      --type string              filter by edge type, or its inverse label
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO
@@ -2609,17 +2609,17 @@ tusk edge remove [flags]
 ### Options
 
 ```
-  -h, --help            help for remove
-      --source string   source node id
-      --target string   target node id
-      --type string     edge type
+  -h, --help[=true|false]   help for remove
+      --source string       source node id
+      --target string       target node id
+      --type string         edge type
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO
@@ -2686,17 +2686,17 @@ tusk init [flags]
 ### Options
 
 ```
-      --claude        also install the Claude Code plugin (see tusk claude install)
-  -h, --help          help for init
-      --name string   workspace name written into tusk.toml (default "my-brain")
-      --no-adopt      leave markdown without a type: out of the index instead of indexing it as notes
+      --claude[=true|false]     also install the Claude Code plugin (see tusk claude install)
+  -h, --help[=true|false]       help for init
+      --name string             workspace name written into tusk.toml (default "my-brain")
+      --no-adopt[=true|false]   leave markdown without a type: out of the index instead of indexing it as notes
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO
@@ -2761,16 +2761,16 @@ tusk mcp [flags]
 ### Options
 
 ```
-      --addr string        SSE listen address (loopback by default; only used when --transport sse) (default "127.0.0.1:8765")
-  -h, --help               help for mcp
-      --transport string   transport: stdio | sse (default "stdio")
+      --addr string         SSE listen address (loopback by default; only used when --transport sse) (default "127.0.0.1:8765")
+  -h, --help[=true|false]   help for mcp
+      --transport string    transport: stdio | sse (default "stdio")
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO
@@ -2834,14 +2834,14 @@ the filter grammar.
 ### Options
 
 ```
-  -h, --help   help for node
+  -h, --help[=true|false]   help for node
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO
@@ -2902,18 +2902,18 @@ tusk node create [flags]
 ### Options
 
 ```
-  -h, --help               help for create
-      --path string        workspace-relative path with extension (e.g. notes/hello.md)
-      --prop stringArray   set property: --prop key=value (repeatable)
-      --title string       optional node title
-      --type string        node type (e.g. ticket, note)
+  -h, --help[=true|false]   help for create
+      --path string         workspace-relative path with extension (e.g. notes/hello.md)
+      --prop stringArray    set property: --prop key=value (repeatable)
+      --title string        optional node title
+      --type string         node type (e.g. ticket, note)
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO
@@ -2953,14 +2953,14 @@ tusk node delete <node-id> [flags]
 ### Options
 
 ```
-  -h, --help   help for delete
+  -h, --help[=true|false]   help for delete
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO
@@ -3029,21 +3029,21 @@ tusk node get <node-id> [flags]
 ### Options
 
 ```
-      --direction string   keep only in or out edges (implies --include edges)
-      --edge-type string   keep only edges of this type (implies --include edges)
-      --fields strings     keep only these fields (comma-separated; properties.<name> for one property)
-      --format string      output format: compact|json (default: compact for TTY, json otherwise)
-  -h, --help               help for get
-      --include strings    expand returned shape: body|edges|properties|paths (comma-separated; paths lists the workspace paths the page names)
-      --json               emit structured JSON (sugar for --format json)
-      --sub-units          list sub-unit edges as stored instead of folded onto their file (implies --include edges)
+      --direction string         keep only in or out edges (implies --include edges)
+      --edge-type string         keep only edges of this type (implies --include edges)
+      --fields strings           keep only these fields (comma-separated; properties.<name> for one property)
+      --format string            output format: compact|json (default: compact for TTY, json otherwise)
+  -h, --help[=true|false]        help for get
+      --include strings          expand returned shape: body|edges|properties|paths (comma-separated; paths lists the workspace paths the page names)
+      --json[=true|false]        emit structured JSON (sugar for --format json)
+      --sub-units[=true|false]   list sub-unit edges as stored instead of folded onto their file (implies --include edges)
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO
@@ -3127,21 +3127,21 @@ tusk node list [filter] [flags]
 ### Options
 
 ```
-      --fields strings    keep only these fields of each row (comma-separated; properties.<name> for one property)
-      --format string     output format: compact|json (default: tab-aligned table; with --include/--fields, compact for TTY and json when piped)
-  -h, --help              help for list
-      --include strings   expand rows: body|edges|properties|paths (comma-separated)
-      --json              emit structured JSON (sugar for --format json)
-      --skip int          skip the first M rows (requires --take)
-      --sort string       sort spec, e.g., +priority,-due,+modified
-      --take int          limit results to N rows
+      --fields strings      keep only these fields of each row (comma-separated; properties.<name> for one property)
+      --format string       output format: compact|json (default: tab-aligned table; with --include/--fields, compact for TTY and json when piped)
+  -h, --help[=true|false]   help for list
+      --include strings     expand rows: body|edges|properties|paths (comma-separated)
+      --json[=true|false]   emit structured JSON (sugar for --format json)
+      --skip int            skip the first M rows (requires --take)
+      --sort string         sort spec, e.g., +priority,-due,+modified
+      --take int            limit results to N rows
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO
@@ -3185,7 +3185,7 @@ tusk node modify <id> [flags]
 ### Options
 
 ```
-  -h, --help                help for modify
+  -h, --help[=true|false]   help for modify
       --prop stringArray    set property: --prop key=value (repeatable)
       --unset stringArray   unset property: --unset key (repeatable)
 ```
@@ -3193,8 +3193,8 @@ tusk node modify <id> [flags]
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO
@@ -3247,14 +3247,14 @@ tusk node move <old-id> <new-rel-path> [flags]
 ### Options
 
 ```
-  -h, --help   help for move
+  -h, --help[=true|false]   help for move
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO
@@ -3298,14 +3298,14 @@ tusk node render <node-id> [flags]
 ### Options
 
 ```
-  -h, --help   help for render
+  -h, --help[=true|false]   help for render
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO
@@ -3336,14 +3336,14 @@ compiled into tusk, so adding one by name works offline; pass a full URL
 ### Options
 
 ```
-  -h, --help   help for pack
+  -h, --help[=true|false]   help for pack
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO
@@ -3392,15 +3392,15 @@ tusk pack add <name-or-url> [flags]
 ### Options
 
 ```
-      --force   remove colliding sections from tusk.toml before appending the pack
-  -h, --help    help for add
+      --force[=true|false]   remove colliding sections from tusk.toml before appending the pack
+  -h, --help[=true|false]    help for add
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO
@@ -3562,32 +3562,32 @@ tusk query <filter> [flags]
 ### Options
 
 ```
-      --count                 print how many nodes match instead of the rows (ignores --take, --skip and --sort)
-      --explain               include a per-row score trace: cosine and final, plus lexical, title, graph/distance and weight when the ranking computed them
-      --fields strings        keep only these fields of each row (comma-separated; properties.<name> for one property)
-      --format string         output format: compact|json (default: tab-aligned table; with --include/--fields, compact for TTY and json when piped)
-      --graph-edges strings   comma-separated edge-type names used by the graph expander; omit to inherit manifest
-      --graph-expand          enable graph-expanded retrieval for this call (overrides [query.graph-expansion] enabled=false)
-      --graph-weight float    per-hop weight applied to expanded candidates in [0,1]; omit to inherit manifest (default inherit)
-      --group-by string       count matches per value of type or a property (implies --count)
-  -h, --help                  help for query
-      --hops int              graph-expansion BFS depth (1 or 2; omit to inherit manifest)
-      --include strings       expand rows: body|edges|properties|units|paths (comma-separated; units lists each file's sub-units, paths the workspace paths each page names)
-      --json                  emit structured JSON (sugar for --format json)
-      --max-units int         keep at most N matched units per file (0 = all); units_total reports the count before the cut
-      --min-score float       drop semantic results below this similarity score (default 0 = no filter; MCP tusk_query defaults to 0.5). When graph expansion is active, this filters the blended final score, not the bare cosine.
-      --no-graph-expand       disable graph-expanded retrieval for this call (beats [query.graph-expansion] enabled=true)
-      --semantic string       rank results by cosine similarity to this query string (requires [embeddings] in tusk.toml)
-      --skip int              skip the first M rows (requires --take)
-      --sort string           sort spec, e.g., +priority,-due,+modified
-      --take int              limit results to N rows
+      --count[=true|false]             print how many nodes match instead of the rows (ignores --take, --skip and --sort)
+      --explain[=true|false]           include a per-row score trace: cosine and final, plus lexical, title, graph/distance and weight when the ranking computed them
+      --fields strings                 keep only these fields of each row (comma-separated; properties.<name> for one property)
+      --format string                  output format: compact|json (default: tab-aligned table; with --include/--fields, compact for TTY and json when piped)
+      --graph-edges strings            comma-separated edge-type names used by the graph expander; omit to inherit manifest
+      --graph-expand[=true|false]      enable graph-expanded retrieval for this call (overrides [query.graph-expansion] enabled=false)
+      --graph-weight float             per-hop weight applied to expanded candidates in [0,1]; omit to inherit manifest (default inherit)
+      --group-by string                count matches per value of type or a property (implies --count)
+  -h, --help[=true|false]              help for query
+      --hops int                       graph-expansion BFS depth (1 or 2; omit to inherit manifest)
+      --include strings                expand rows: body|edges|properties|units|paths (comma-separated; units lists each file's sub-units, paths the workspace paths each page names)
+      --json[=true|false]              emit structured JSON (sugar for --format json)
+      --max-units int                  keep at most N matched units per file (0 = all); units_total reports the count before the cut
+      --min-score float                drop semantic results below this similarity score (default 0 = no filter; MCP tusk_query defaults to 0.5). When graph expansion is active, this filters the blended final score, not the bare cosine.
+      --no-graph-expand[=true|false]   disable graph-expanded retrieval for this call (beats [query.graph-expansion] enabled=true)
+      --semantic string                rank results by cosine similarity to this query string (requires [embeddings] in tusk.toml)
+      --skip int                       skip the first M rows (requires --take)
+      --sort string                    sort spec, e.g., +priority,-due,+modified
+      --take int                       limit results to N rows
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO
@@ -3663,17 +3663,17 @@ tusk reindex [flags]
 ### Options
 
 ```
-      --force          re-process every file even if its mtime and size are unchanged
-  -h, --help           help for reindex
-      --no-embed       build the structural index only; leave the embedding queue for a later run
-      --strict-embed   exit 1 when the embedding backend is unavailable or any node failed to embed
+      --force[=true|false]          re-process every file even if its mtime and size are unchanged
+  -h, --help[=true|false]           help for reindex
+      --no-embed[=true|false]       build the structural index only; leave the embedding queue for a later run
+      --strict-embed[=true|false]   exit 1 when the embedding backend is unavailable or any node failed to embed
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO
@@ -3733,15 +3733,15 @@ tusk reload [flags]
 ### Options
 
 ```
-  -h, --help      help for reload
-      --reindex   synchronously reindex after reloading the manifest
+  -h, --help[=true|false]      help for reload
+      --reindex[=true|false]   synchronously reindex after reloading the manifest
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO
@@ -3786,15 +3786,15 @@ tusk reset [flags]
 ### Options
 
 ```
-  -h, --help   help for reset
-      --yes    skip the confirmation prompt
+  -h, --help[=true|false]   help for reset
+      --yes[=true|false]    skip the confirmation prompt
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO
@@ -3854,17 +3854,17 @@ tusk run [alias] [flags]
 ### Options
 
 ```
-      --format string   output format: compact|json (default: matches the verb's TTY behavior)
-  -h, --help            help for run
-      --json            emit structured JSON (sugar for --format json)
-      --list            list every alias declared in tusk.toml
+      --format string       output format: compact|json (default: matches the verb's TTY behavior)
+  -h, --help[=true|false]   help for run
+      --json[=true|false]   emit structured JSON (sugar for --format json)
+      --list[=true|false]   list every alias declared in tusk.toml
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO
@@ -3904,14 +3904,14 @@ tusk status [flags]
 ### Options
 
 ```
-  -h, --help   help for status
+  -h, --help[=true|false]   help for status
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO
@@ -3990,17 +3990,17 @@ tusk update [version] [flags]
 ### Options
 
 ```
-      --check   report the available version without installing anything
-      --force   replace the binary even when another tool manages it, or reinstall the current version
-  -h, --help    help for update
-      --json    emit machine-readable JSON
+      --check[=true|false]   report the available version without installing anything
+      --force[=true|false]   replace the binary even when another tool manages it, or reinstall the current version
+  -h, --help[=true|false]    help for update
+      --json[=true|false]    emit machine-readable JSON
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO
@@ -4049,14 +4049,14 @@ tusk watch [flags]
 ### Options
 
 ```
-  -h, --help   help for watch
+  -h, --help[=true|false]   help for watch
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO
@@ -4109,17 +4109,17 @@ tusk web [flags]
 ### Options
 
 ```
-      --addr string   loopback listen address (default "127.0.0.1:7373")
-  -h, --help          help for web
-      --open          open the browser automatically at startup
-      --view string   initial view to open: graph|read (default "graph")
+      --addr string         loopback listen address (default "127.0.0.1:7373")
+  -h, --help[=true|false]   help for web
+      --open[=true|false]   open the browser automatically at startup
+      --view string         initial view to open: graph|read (default "graph")
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO

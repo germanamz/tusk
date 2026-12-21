@@ -39,15 +39,15 @@ tusk pack add <name-or-url> [flags]
 ### Options
 
 ```
-      --force   remove colliding sections from tusk.toml before appending the pack
-  -h, --help    help for add
+      --force[=true|false]   remove colliding sections from tusk.toml before appending the pack
+  -h, --help[=true|false]    help for add
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO

@@ -55,20 +55,20 @@ tusk edge list [flags]
 ### Options
 
 ```
-      --format string   output format: compact|json (default: legacy table)
-      --from string     filter to edges originating from this source id
-  -h, --help            help for list
-      --json            emit structured JSON (sugar for --format json)
-      --sub-units       list the stored rows: one per section or paragraph that holds a link, plus each file's contains edges
-      --to string       filter to edges targeting this id
-      --type string     filter by edge type, or its inverse label
+      --format string            output format: compact|json (default: legacy table)
+      --from string              filter to edges originating from this source id
+  -h, --help[=true|false]        help for list
+      --json[=true|false]        emit structured JSON (sugar for --format json)
+      --sub-units[=true|false]   list the stored rows: one per section or paragraph that holds a link, plus each file's contains edges
+      --to string                filter to edges targeting this id
+      --type string              filter by edge type, or its inverse label
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO

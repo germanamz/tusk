@@ -67,17 +67,17 @@ tusk reindex [flags]
 ### Options
 
 ```
-      --force          re-process every file even if its mtime and size are unchanged
-  -h, --help           help for reindex
-      --no-embed       build the structural index only; leave the embedding queue for a later run
-      --strict-embed   exit 1 when the embedding backend is unavailable or any node failed to embed
+      --force[=true|false]          re-process every file even if its mtime and size are unchanged
+  -h, --help[=true|false]           help for reindex
+      --no-embed[=true|false]       build the structural index only; leave the embedding queue for a later run
+      --strict-embed[=true|false]   exit 1 when the embedding backend is unavailable or any node failed to embed
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO

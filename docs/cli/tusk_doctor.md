@@ -134,18 +134,18 @@ tusk doctor [flags]
 ### Options
 
 ```
-      --checks           run the [check.<name>] project commands in tusk.toml and report their findings
-      --fail-on string   exit 1 when an issue at this severity or worse is present: error, warning, or never (default "error")
-  -h, --help             help for doctor
-      --no-migrate       skip auto-migration of legacy __cli__/__mcp__ edge rows (diagnostic-only run)
-      --reindex          bring the index up to date with disk before checking (structural pass, no embedding)
+      --checks[=true|false]       run the [check.<name>] project commands in tusk.toml and report their findings
+      --fail-on string            exit 1 when an issue at this severity or worse is present: error, warning, or never (default "error")
+  -h, --help[=true|false]         help for doctor
+      --no-migrate[=true|false]   skip auto-migration of legacy __cli__/__mcp__ edge rows (diagnostic-only run)
+      --reindex[=true|false]      bring the index up to date with disk before checking (structural pass, no embedding)
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO

@@ -70,17 +70,17 @@ tusk update [version] [flags]
 ### Options
 
 ```
-      --check   report the available version without installing anything
-      --force   replace the binary even when another tool manages it, or reinstall the current version
-  -h, --help    help for update
-      --json    emit machine-readable JSON
+      --check[=true|false]   report the available version without installing anything
+      --force[=true|false]   replace the binary even when another tool manages it, or reinstall the current version
+  -h, --help[=true|false]    help for update
+      --json[=true|false]    emit machine-readable JSON
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO

@@ -51,17 +51,17 @@ tusk run [alias] [flags]
 ### Options
 
 ```
-      --format string   output format: compact|json (default: matches the verb's TTY behavior)
-  -h, --help            help for run
-      --json            emit structured JSON (sugar for --format json)
-      --list            list every alias declared in tusk.toml
+      --format string       output format: compact|json (default: matches the verb's TTY behavior)
+  -h, --help[=true|false]   help for run
+      --json[=true|false]   emit structured JSON (sugar for --format json)
+      --list[=true|false]   list every alias declared in tusk.toml
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -v, --verbose         emit debug-level logs to stderr
-  -C, --workspace dir   run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
 ```
 
 ### SEE ALSO
