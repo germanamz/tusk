@@ -138,7 +138,16 @@ tusk claude install
 
 It installs a project plugin that runs the MCP server and gives each session a short orientation to the vault ([details](docs/guide/mcp.md#the-claude-code-plugin)). For the server alone: `claude mcp add tusk -- tusk mcp`.
 
-**Codex CLI.** `codex mcp add tusk -- tusk mcp`. Codex starts the server in the directory you launched it from, so to use one vault from anywhere, give it the path in `~/.codex/config.toml`:
+**Codex.** With `tusk` on your PATH, install the [Codex plugin](docs/guide/mcp.md#the-codex-plugin) once:
+
+```bash
+codex plugin marketplace add germanamz/tusk
+codex plugin add tusk@tusk
+```
+
+Start a new Codex session inside a vault and try “Use Tusk to find the notes behind this change.” The plugin runs the MCP server and adds a vault skill for finding, linking and editing notes.
+
+For the server alone, use `codex mcp add tusk -- tusk mcp` instead. To use one fixed vault from anywhere, configure it directly in `~/.codex/config.toml`.
 
 ```toml
 [mcp_servers.tusk]
@@ -218,7 +227,7 @@ A prompt you can paste into your agent:
 - [Querying](docs/guide/querying.md): the filter grammar, semantic search, embedding settings
 - [Rules and doctor](docs/guide/rules-and-doctor.md): health checks, conventions, CI
 - [Benchmarks](docs/guide/benchmarks.md): what an agent spends answering with `tusk_query` against grep and read
-- [MCP server and Claude Code plugin](docs/guide/mcp.md): the server, the plugin, the tool list
+- [MCP server and agent plugins](docs/guide/mcp.md): the server, Codex and Claude Code plugins, the tool list
 - [CLI reference](docs/cli/README.md) and [workflows](docs/cli/workflows.md); man pages are in [`man/`](man/) (`man -M man tusk` after cloning)
 - [PRODUCT.md](PRODUCT.md): what tusk is for, and its design principles
 - [llms.txt](llms.txt): these docs, indexed for agents, and [llms-full.txt](llms-full.txt), all of them in one file

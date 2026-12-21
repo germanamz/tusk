@@ -146,7 +146,16 @@ tusk claude install
 
 It installs a project plugin that runs the MCP server and gives each session a short orientation to the vault ([details](https://raw.githubusercontent.com/germanamz/tusk/main/docs/guide/mcp.md#the-claude-code-plugin)). For the server alone: `claude mcp add tusk -- tusk mcp`.
 
-**Codex CLI.** `codex mcp add tusk -- tusk mcp`. Codex starts the server in the directory you launched it from, so to use one vault from anywhere, give it the path in `~/.codex/config.toml`:
+**Codex.** With `tusk` on your PATH, install the [Codex plugin](https://raw.githubusercontent.com/germanamz/tusk/main/docs/guide/mcp.md#the-codex-plugin) once:
+
+```bash
+codex plugin marketplace add germanamz/tusk
+codex plugin add tusk@tusk
+```
+
+Start a new Codex session inside a vault and try “Use Tusk to find the notes behind this change.” The plugin runs the MCP server and adds a vault skill for finding, linking and editing notes.
+
+For the server alone, use `codex mcp add tusk -- tusk mcp` instead. To use one fixed vault from anywhere, configure it directly in `~/.codex/config.toml`.
 
 ```toml
 [mcp_servers.tusk]
@@ -226,7 +235,7 @@ A prompt you can paste into your agent:
 - [Querying](https://raw.githubusercontent.com/germanamz/tusk/main/docs/guide/querying.md): the filter grammar, semantic search, embedding settings
 - [Rules and doctor](https://raw.githubusercontent.com/germanamz/tusk/main/docs/guide/rules-and-doctor.md): health checks, conventions, CI
 - [Benchmarks](https://raw.githubusercontent.com/germanamz/tusk/main/docs/guide/benchmarks.md): what an agent spends answering with `tusk_query` against grep and read
-- [MCP server and Claude Code plugin](https://raw.githubusercontent.com/germanamz/tusk/main/docs/guide/mcp.md): the server, the plugin, the tool list
+- [MCP server and agent plugins](https://raw.githubusercontent.com/germanamz/tusk/main/docs/guide/mcp.md): the server, Codex and Claude Code plugins, the tool list
 - [CLI reference](https://raw.githubusercontent.com/germanamz/tusk/main/docs/cli/README.md) and [workflows](https://raw.githubusercontent.com/germanamz/tusk/main/docs/cli/workflows.md); man pages are in [`man/`](https://github.com/germanamz/tusk/tree/main/man) (`man -M man tusk` after cloning)
 - [PRODUCT.md](https://raw.githubusercontent.com/germanamz/tusk/main/PRODUCT.md): what tusk is for, and its design principles
 - [llms.txt](https://raw.githubusercontent.com/germanamz/tusk/main/llms.txt): these docs, indexed for agents, and [llms-full.txt](https://raw.githubusercontent.com/germanamz/tusk/main/llms-full.txt), all of them in one file
@@ -1011,7 +1020,7 @@ Without `--reindex`, doctor on a fresh checkout reports an `index-not-built` war
 
 Source: https://raw.githubusercontent.com/germanamz/tusk/main/docs/guide/mcp.md
 
-# The MCP server and the Claude Code plugin
+# The MCP server and agent plugins
 
 `tusk mcp` runs an MCP server backed by the same indexing engine as the CLI, exposing the graph verbs as tools. Agents should prefer these tools over shelling out to `tusk`: they run in the warm daemon with the index already open. Stdio is the default transport; SSE is available on a loopback port.
 
@@ -1029,6 +1038,34 @@ tusk mcp --workspace ~/notes
 ```
 
 `-C` is the short form, and `TUSK_WORKSPACE` does the same for a client whose config sets `env` but not `args`. The flag wins over the variable, and the variable over the starting directory. Every other command takes the same flag. Per-client configuration, including which clients start the server in your project folder, is in the README under [Connect your agent](https://raw.githubusercontent.com/germanamz/tusk/main/README.md#connect-your-agent).
+
+## The Codex plugin
+
+The plugin bundles the stdio server configuration and the `tusk:vault` skill. Install the Tusk binary on your PATH first. With a Codex CLI that supports `codex plugin add`, run:
+
+```bash
+codex plugin marketplace add germanamz/tusk
+codex plugin add tusk@tusk
+```
+
+For a local checkout, replace `germanamz/tusk` with the absolute path to the Tusk repository. Keep that checkout available as the marketplace source.
+
+Start a fresh Codex session in a vault or a subdirectory. Check `/mcp` for `tusk`. If you already configured a server named `tusk`, check its workspace and remove the duplicate registration if you want the plugin to manage it. Keep the [manual configuration](https://raw.githubusercontent.com/germanamz/tusk/main/README.md#connect-your-agent) instead if you need a fixed `--workspace`.
+
+The skill fetches context on demand. Try these prompts.
+
+- “Use Tusk to summarize the pinned notes and recent activity.” This calls `tusk_context` for the digest configured in `tusk.toml`.
+- “Which pages describe this source file?” In a vault with [path tracking](https://raw.githubusercontent.com/germanamz/tusk/main/docs/guide/workspace.md#pages-name-the-files-they-describe), the skill uses `names-path` to find the passages.
+- “Rename this note and verify its backlinks.” The skill uses the graph tools to preserve links and check the result.
+
+The install applies across projects. Outside a vault, the server reports a missing `tusk.toml`. To disable the plugin in a particular trusted project, add this to its `.codex/config.toml`:
+
+```toml
+[plugins."tusk@tusk"]
+enabled = false
+```
+
+Run `codex plugin remove tusk@tusk` to uninstall and `codex plugin marketplace remove tusk` to forget the source. Neither removes vault files.
 
 ## The Claude Code plugin
 

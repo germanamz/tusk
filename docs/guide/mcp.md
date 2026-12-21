@@ -1,4 +1,4 @@
-# The MCP server and the Claude Code plugin
+# The MCP server and agent plugins
 
 `tusk mcp` runs an MCP server backed by the same indexing engine as the CLI, exposing the graph verbs as tools. Agents should prefer these tools over shelling out to `tusk`: they run in the warm daemon with the index already open. Stdio is the default transport; SSE is available on a loopback port.
 
@@ -16,6 +16,34 @@ tusk mcp --workspace ~/notes
 ```
 
 `-C` is the short form, and `TUSK_WORKSPACE` does the same for a client whose config sets `env` but not `args`. The flag wins over the variable, and the variable over the starting directory. Every other command takes the same flag. Per-client configuration, including which clients start the server in your project folder, is in the README under [Connect your agent](../../README.md#connect-your-agent).
+
+## The Codex plugin
+
+The plugin bundles the stdio server configuration and the `tusk:vault` skill. Install the Tusk binary on your PATH first. With a Codex CLI that supports `codex plugin add`, run:
+
+```bash
+codex plugin marketplace add germanamz/tusk
+codex plugin add tusk@tusk
+```
+
+For a local checkout, replace `germanamz/tusk` with the absolute path to the Tusk repository. Keep that checkout available as the marketplace source.
+
+Start a fresh Codex session in a vault or a subdirectory. Check `/mcp` for `tusk`. If you already configured a server named `tusk`, check its workspace and remove the duplicate registration if you want the plugin to manage it. Keep the [manual configuration](../../README.md#connect-your-agent) instead if you need a fixed `--workspace`.
+
+The skill fetches context on demand. Try these prompts.
+
+- “Use Tusk to summarize the pinned notes and recent activity.” This calls `tusk_context` for the digest configured in `tusk.toml`.
+- “Which pages describe this source file?” In a vault with [path tracking](workspace.md#pages-name-the-files-they-describe), the skill uses `names-path` to find the passages.
+- “Rename this note and verify its backlinks.” The skill uses the graph tools to preserve links and check the result.
+
+The install applies across projects. Outside a vault, the server reports a missing `tusk.toml`. To disable the plugin in a particular trusted project, add this to its `.codex/config.toml`:
+
+```toml
+[plugins."tusk@tusk"]
+enabled = false
+```
+
+Run `codex plugin remove tusk@tusk` to uninstall and `codex plugin marketplace remove tusk` to forget the source. Neither removes vault files.
 
 ## The Claude Code plugin
 

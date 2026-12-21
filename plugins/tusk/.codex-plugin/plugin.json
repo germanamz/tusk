@@ -1,0 +1,19 @@
+{
+  "name": "tusk",
+  "version": "1.0.0",
+  "description": "Search a local Tusk vault, trace links between notes and code, and update the graph.",
+  "homepage": "https://github.com/germanamz/tusk",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Tusk",
+    "shortDescription": "Search and edit your local knowledge graph",
+    "category": "Productivity",
+    "capabilities": ["Read", "Write"],
+    "defaultPrompt": [
+      "Summarize recent activity and pinned notes in this Tusk vault.",
+      "Find the decisions behind the code I just changed and cite the relevant passages.",
+      "Check this vault for broken links and explain what needs fixing."
+    ]
+  }
+}
