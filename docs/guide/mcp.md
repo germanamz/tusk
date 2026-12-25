@@ -45,6 +45,23 @@ enabled = false
 
 Run `codex plugin remove tusk@tusk` to uninstall and `codex plugin marketplace remove tusk` to forget the source. Neither removes vault files.
 
+## The Antigravity plugin
+
+Run this once in the workspace root (or pass `--antigravity` to `tusk init`):
+
+```bash
+tusk antigravity install
+```
+
+(`tusk agy install` is a short alias.) It writes a native Antigravity plugin to `.agents/plugins/tusk/`, which Antigravity discovers and enables automatically for sessions opened in the vault or any subdirectory. The plugin bundles four things:
+
+- **MCP server (`mcp_config.json`)**: runs `tusk mcp` over stdio so the agent has the `tusk_*` tools.
+- **Vault skill (`skills/vault/SKILL.md`)**: guides querying, path-ref lookups, graph edits and doctor checks.
+- **Session-start orientation (`hooks.json` → `SessionStart`)**: injects the same vault orientation and `[context]` digest as `tusk claude`, capped at `[context] max-bytes` (16384 by default). Run `tusk antigravity context` to preview it, and `--max-bytes` to test a budget.
+- **Post-edit path-ref reminders (`hooks.json` → `PostToolUse` + `PreInvocation`)**: when an edge type sets `paths = true`, editing a file queues the vault pages that name it (once per file per conversation) and injects the reminder before the next model call without altering the tool result. Run `tusk antigravity refs <path>` to preview what an edit triggers.
+
+The plugin folder can be committed so teammates get it on clone when `tusk` is on their PATH. Re-run `tusk antigravity install` after upgrading tusk to keep the installed plugin in sync. `tusk antigravity status` reports what's installed, and `tusk antigravity uninstall` removes it.
+
 ## The Claude Code plugin
 
 Run this once in the workspace root (or pass `--claude` to `tusk init`):
@@ -87,4 +104,4 @@ claude mcp add tusk -- tusk mcp
 | `tusk_pack_add` | merge a built-in type pack's node/edge types into `tusk.toml` and hot-reload the schema |
 | `tusk_help` | overview and topic deep dives (workflow, node-types, edge-types, manifest, filter, query, packs) |
 
-Workspace bootstrap (`tusk init`), the Claude Code plugin (`tusk claude …`) and the web app (`tusk web`, graph + reading views) stay CLI-only.
+Workspace bootstrap (`tusk init`), the Claude Code and Antigravity plugins (`tusk claude …`, `tusk antigravity …`) and the web app (`tusk web`, graph + reading views) stay CLI-only.

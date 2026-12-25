@@ -138,6 +138,14 @@ Pass `tusk init --no-adopt`, or delete `default-type` from `tusk.toml`, to index
 
 The server is `tusk mcp` over stdio. It finds the vault by walking up from the directory it starts in to the nearest `tusk.toml`. Clients that start it inside the vault need nothing else. For the rest, `--workspace` (or `-C`) names the vault and works from any directory. Without it, the server exits with `no tusk.toml in <dir> or any parent directory`.
 
+**Antigravity.** Run this in the vault:
+
+```bash
+tusk antigravity install
+```
+
+It installs a workspace plugin at `.agents/plugins/tusk/` that runs the MCP server, ships the `vault` skill, injects the vault orientation and `[context]` digest on session start, and reminds the agent of pages naming files it edits ([details](https://raw.githubusercontent.com/germanamz/tusk/main/docs/guide/mcp.md#the-antigravity-plugin)).
+
 **Claude Code.** Run this in the vault:
 
 ```bash
@@ -203,7 +211,7 @@ None of these commands prompt.
 2. Create the workspace in the vault root: `tusk init --name <name>`. It exits 1 if `tusk.toml` already exists, which you can treat as already done. If the folder holds markdown without a `type:`, init adds the vault pack and sets `default-type = "note"` so those files index as notes, and says so in its output; `--no-adopt` skips this.
 3. Declare types, unless init already added the vault pack: `tusk pack add vault` adds note, meeting and decision types. Built-in packs ship inside tusk, so it works offline. It exits 1 if run twice (`--force` overwrites). Or write `[node-types.*]` in `tusk.toml` yourself.
 4. Index: `tusk reindex`. If its summary ends with `queued for embedding (embedding backend unavailable)`, Ollama isn't reachable or the model isn't pulled: the graph was built, and only semantic search is missing. It still exits 0.
-5. Connect the client as described in [Connect your agent](https://raw.githubusercontent.com/germanamz/tusk/main/README.md#connect-your-agent). For Claude Code, run `tusk claude install`.
+5. Connect the client as described in [Connect your agent](https://raw.githubusercontent.com/germanamz/tusk/main/README.md#connect-your-agent). For Claude Code, run `tusk claude install`; for Antigravity, run `tusk antigravity install`.
 6. Verify: `tusk status` prints node counts by type, so non-zero counts mean files were indexed. `tusk doctor` exits 0 when the vault is healthy and 1 when an error is present, listing errors first.
 
 Commands exit 0 on success and non-zero on failure. `tusk query`, `node list`, `node get`, `edge list`, `context` and `run` take `--json`. `tusk reset` asks for confirmation unless you pass `--yes`. Once the MCP server is connected, use the `tusk_*` tools instead of the shell, and call `tusk_help` for the filter grammar and workflows.
@@ -235,7 +243,7 @@ A prompt you can paste into your agent:
 - [Querying](https://raw.githubusercontent.com/germanamz/tusk/main/docs/guide/querying.md): the filter grammar, semantic search, embedding settings
 - [Rules and doctor](https://raw.githubusercontent.com/germanamz/tusk/main/docs/guide/rules-and-doctor.md): health checks, conventions, CI
 - [Benchmarks](https://raw.githubusercontent.com/germanamz/tusk/main/docs/guide/benchmarks.md): what an agent spends answering with `tusk_query` against grep and read
-- [MCP server and agent plugins](https://raw.githubusercontent.com/germanamz/tusk/main/docs/guide/mcp.md): the server, Codex and Claude Code plugins, the tool list
+- [MCP server and agent plugins](https://raw.githubusercontent.com/germanamz/tusk/main/docs/guide/mcp.md): the server, Antigravity, Codex and Claude Code plugins, the tool list
 - [CLI reference](https://raw.githubusercontent.com/germanamz/tusk/main/docs/cli/README.md) and [workflows](https://raw.githubusercontent.com/germanamz/tusk/main/docs/cli/workflows.md); man pages are in [`man/`](https://github.com/germanamz/tusk/tree/main/man) (`man -M man tusk` after cloning)
 - [PRODUCT.md](https://raw.githubusercontent.com/germanamz/tusk/main/PRODUCT.md): what tusk is for, and its design principles
 - [llms.txt](https://raw.githubusercontent.com/germanamz/tusk/main/llms.txt): these docs, indexed for agents, and [llms-full.txt](https://raw.githubusercontent.com/germanamz/tusk/main/llms-full.txt), all of them in one file
@@ -1067,6 +1075,23 @@ enabled = false
 
 Run `codex plugin remove tusk@tusk` to uninstall and `codex plugin marketplace remove tusk` to forget the source. Neither removes vault files.
 
+## The Antigravity plugin
+
+Run this once in the workspace root (or pass `--antigravity` to `tusk init`):
+
+```bash
+tusk antigravity install
+```
+
+(`tusk agy install` is a short alias.) It writes a native Antigravity plugin to `.agents/plugins/tusk/`, which Antigravity discovers and enables automatically for sessions opened in the vault or any subdirectory. The plugin bundles four things:
+
+- **MCP server (`mcp_config.json`)**: runs `tusk mcp` over stdio so the agent has the `tusk_*` tools.
+- **Vault skill (`skills/vault/SKILL.md`)**: guides querying, path-ref lookups, graph edits and doctor checks.
+- **Session-start orientation (`hooks.json` → `SessionStart`)**: injects the same vault orientation and `[context]` digest as `tusk claude`, capped at `[context] max-bytes` (16384 by default). Run `tusk antigravity context` to preview it, and `--max-bytes` to test a budget.
+- **Post-edit path-ref reminders (`hooks.json` → `PostToolUse` + `PreInvocation`)**: when an edge type sets `paths = true`, editing a file queues the vault pages that name it (once per file per conversation) and injects the reminder before the next model call without altering the tool result. Run `tusk antigravity refs <path>` to preview what an edit triggers.
+
+The plugin folder can be committed so teammates get it on clone when `tusk` is on their PATH. Re-run `tusk antigravity install` after upgrading tusk to keep the installed plugin in sync. `tusk antigravity status` reports what's installed, and `tusk antigravity uninstall` removes it.
+
 ## The Claude Code plugin
 
 Run this once in the workspace root (or pass `--claude` to `tusk init`):
@@ -1109,7 +1134,7 @@ claude mcp add tusk -- tusk mcp
 | `tusk_pack_add` | merge a built-in type pack's node/edge types into `tusk.toml` and hot-reload the schema |
 | `tusk_help` | overview and topic deep dives (workflow, node-types, edge-types, manifest, filter, query, packs) |
 
-Workspace bootstrap (`tusk init`), the Claude Code plugin (`tusk claude …`) and the web app (`tusk web`, graph + reading views) stay CLI-only.
+Workspace bootstrap (`tusk init`), the Claude Code and Antigravity plugins (`tusk claude …`, `tusk antigravity …`) and the web app (`tusk web`, graph + reading views) stay CLI-only.
 
 # docs/guide/benchmarks.md
 
@@ -1482,6 +1507,12 @@ Edit the help strings, then run `make docs`.
 ## Commands
 
 - [`tusk`](https://raw.githubusercontent.com/germanamz/tusk/main/docs/cli/tusk.md) — Local-first memory for agents: index a markdown + HTML vault into a graph
+  - [`tusk antigravity`](https://raw.githubusercontent.com/germanamz/tusk/main/docs/cli/tusk_antigravity.md) — Install and inspect the Antigravity plugin for this workspace
+    - [`tusk antigravity context`](https://raw.githubusercontent.com/germanamz/tusk/main/docs/cli/tusk_antigravity_context.md) — Print the context block the Antigravity plugin injects at session start
+    - [`tusk antigravity install`](https://raw.githubusercontent.com/germanamz/tusk/main/docs/cli/tusk_antigravity_install.md) — Install the Antigravity plugin into this workspace
+    - [`tusk antigravity refs`](https://raw.githubusercontent.com/germanamz/tusk/main/docs/cli/tusk_antigravity_refs.md) — Print the reminder the Antigravity plugin injects after an edit
+    - [`tusk antigravity status`](https://raw.githubusercontent.com/germanamz/tusk/main/docs/cli/tusk_antigravity_status.md) — Report the Antigravity plugin installed in this workspace
+    - [`tusk antigravity uninstall`](https://raw.githubusercontent.com/germanamz/tusk/main/docs/cli/tusk_antigravity_uninstall.md) — Remove the Antigravity plugin from this workspace
   - [`tusk claude`](https://raw.githubusercontent.com/germanamz/tusk/main/docs/cli/tusk_claude.md) — Install and inspect the Claude Code plugin for this workspace
     - [`tusk claude context`](https://raw.githubusercontent.com/germanamz/tusk/main/docs/cli/tusk_claude_context.md) — Print the context block the Claude Code plugin adds to a session
     - [`tusk claude install`](https://raw.githubusercontent.com/germanamz/tusk/main/docs/cli/tusk_claude_install.md) — Install the Claude Code plugin into this workspace
@@ -1747,7 +1778,8 @@ CONFIGURATION
                              for the "tusk web" graph view
     [context]                pinned, recent, include — shape the warm-context
                              digest produced by "tusk context"; max-bytes caps
-                             the block "tusk claude" hands Claude Code
+                             the block "tusk claude" and "tusk antigravity"
+                             hand a session
     [lease]                  ttl_seconds (default 60) for multi-instance
                              indexing
     [behaviors.<kind>]       manifest-declared behaviors
@@ -1799,8 +1831,9 @@ CONFIGURATION
   # Serve a vault from anywhere, e.g. for Claude Desktop
   tusk mcp --workspace ~/notes
 
-  # Give Claude Code sessions in this vault its digest and tools
+  # Give Claude Code or Antigravity sessions in this vault its digest and tools
   tusk claude install
+  tusk antigravity install
 
   # Run a read-only MCP instance that never drains the index
   TUSK_EMBED_WORKERS=0 tusk mcp
@@ -1816,6 +1849,7 @@ CONFIGURATION
 
 ### SEE ALSO
 
+* [tusk antigravity](https://raw.githubusercontent.com/germanamz/tusk/main/docs/cli/tusk_antigravity.md)	 - Install and inspect the Antigravity plugin for this workspace
 * [tusk claude](https://raw.githubusercontent.com/germanamz/tusk/main/docs/cli/tusk_claude.md)	 - Install and inspect the Claude Code plugin for this workspace
 * [tusk context](https://raw.githubusercontent.com/germanamz/tusk/main/docs/cli/tusk_context.md)	 - Compose a warm-context digest from the manifest [context] block
 * [tusk doctor](https://raw.githubusercontent.com/germanamz/tusk/main/docs/cli/tusk_doctor.md)	 - Check workspace and index health; exits 1 when an error is present
@@ -1833,6 +1867,284 @@ CONFIGURATION
 * [tusk update](https://raw.githubusercontent.com/germanamz/tusk/main/docs/cli/tusk_update.md)	 - Replace the running tusk binary with a published release
 * [tusk watch](https://raw.githubusercontent.com/germanamz/tusk/main/docs/cli/tusk_watch.md)	 - Watch the workspace for external edits and keep the index in sync
 * [tusk web](https://raw.githubusercontent.com/germanamz/tusk/main/docs/cli/tusk_web.md)	 - Serve the unified web app: 3D graph + reading views
+
+# docs/cli/tusk_antigravity.md
+
+Source: https://raw.githubusercontent.com/germanamz/tusk/main/docs/cli/tusk_antigravity.md
+
+## tusk antigravity
+
+Install and inspect the Antigravity plugin for this workspace
+
+### Synopsis
+
+Manage the Antigravity plugin tusk ships for this workspace.
+
+The plugin lives at <workspace>/.agents/plugins/tusk/, where Antigravity
+discovers and enables it automatically for sessions inside the workspace.
+It carries four things:
+
+  * The tusk MCP server (mcp_config.json running "tusk mcp"), so the agent
+    has the tusk_* tools.
+  * The vault skill (skills/vault/SKILL.md) with workflows for querying,
+    tracing path refs and updating notes.
+  * A SessionStart hook that injects the vault orientation and [context]
+    digest at session startup.
+  * PostToolUse and PreInvocation hooks that remind the agent after it edits
+    a file when vault pages name that file (edge types with paths = true).
+    Each file is mentioned once per conversation.
+
+Run "tusk antigravity install" once per workspace (or "tusk init --antigravity"),
+and again after upgrading tusk to refresh the plugin.
+
+### Options
+
+```
+  -h, --help[=true|false]   help for antigravity
+```
+
+### Options inherited from parent commands
+
+```
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+```
+
+### SEE ALSO
+
+* [tusk](https://raw.githubusercontent.com/germanamz/tusk/main/docs/cli/tusk.md)	 - Local-first memory for agents: index a markdown + HTML vault into a graph
+* [tusk antigravity context](https://raw.githubusercontent.com/germanamz/tusk/main/docs/cli/tusk_antigravity_context.md)	 - Print the context block the Antigravity plugin injects at session start
+* [tusk antigravity install](https://raw.githubusercontent.com/germanamz/tusk/main/docs/cli/tusk_antigravity_install.md)	 - Install the Antigravity plugin into this workspace
+* [tusk antigravity refs](https://raw.githubusercontent.com/germanamz/tusk/main/docs/cli/tusk_antigravity_refs.md)	 - Print the reminder the Antigravity plugin injects after an edit
+* [tusk antigravity status](https://raw.githubusercontent.com/germanamz/tusk/main/docs/cli/tusk_antigravity_status.md)	 - Report the Antigravity plugin installed in this workspace
+* [tusk antigravity uninstall](https://raw.githubusercontent.com/germanamz/tusk/main/docs/cli/tusk_antigravity_uninstall.md)	 - Remove the Antigravity plugin from this workspace
+
+# docs/cli/tusk_antigravity_context.md
+
+Source: https://raw.githubusercontent.com/germanamz/tusk/main/docs/cli/tusk_antigravity_context.md
+
+## tusk antigravity context
+
+Print the context block the Antigravity plugin injects at session start
+
+### Synopsis
+
+Print the block the plugin injects on SessionStart: a short orientation
+(the vault's declared node types with counts, edge types, each alias with its
+description or the command it runs, index state), then the [context] digest
+("tusk context") when tusk.toml declares one.
+
+The block stays within [context] max-bytes (default 16384). Over budget, it
+drops alias sections first, then recent nodes, then pinned nodes, a whole node
+at a time, and says so in its last line. The orientation is never cut.
+
+It never fails a session: outside a workspace it prints nothing, a broken
+tusk.toml prints a one-line notice, and a missing index prints the
+orientation alone. It always exits 0.
+
+```
+tusk antigravity context [flags]
+```
+
+### Examples
+
+```
+  # Preview what an Antigravity session sees at startup
+  tusk antigravity context
+
+  # Preview with a tighter budget
+  tusk antigravity context --max-bytes 4096
+```
+
+### Options
+
+```
+  -h, --help[=true|false]   help for context
+      --max-bytes int       override the block's byte budget ([context] max-bytes, default 16384)
+```
+
+### Options inherited from parent commands
+
+```
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+```
+
+### SEE ALSO
+
+* [tusk antigravity](https://raw.githubusercontent.com/germanamz/tusk/main/docs/cli/tusk_antigravity.md)	 - Install and inspect the Antigravity plugin for this workspace
+
+# docs/cli/tusk_antigravity_install.md
+
+Source: https://raw.githubusercontent.com/germanamz/tusk/main/docs/cli/tusk_antigravity_install.md
+
+## tusk antigravity install
+
+Install the Antigravity plugin into this workspace
+
+### Synopsis
+
+Write the tusk Antigravity plugin to <workspace>/.agents/plugins/tusk/.
+
+Antigravity auto-discovers plugins in .agents/plugins/ when a session opens in
+the workspace or any subdirectory, so no extra approval file is needed.
+
+Re-running install is safe: it rewrites the files it owns. It refuses an
+.agents/plugins/tusk folder it did not write unless you pass --force.
+
+The plugin runs the binary named by --bin, "tusk" on PATH by default. A
+relative path resolves against the workspace root; hooks.json rebases it from
+.agents/plugins/tusk automatically.
+
+```
+tusk antigravity install [flags]
+```
+
+### Examples
+
+```
+  # Install for this workspace
+  tusk antigravity install
+
+  # Point the plugin at a locally built binary
+  tusk antigravity install --bin ./bin/tusk
+```
+
+### Options
+
+```
+      --bin string           tusk binary the plugin runs (default "tusk")
+      --force[=true|false]   replace an .agents/plugins/tusk folder tusk did not write
+  -h, --help[=true|false]    help for install
+```
+
+### Options inherited from parent commands
+
+```
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+```
+
+### SEE ALSO
+
+* [tusk antigravity](https://raw.githubusercontent.com/germanamz/tusk/main/docs/cli/tusk_antigravity.md)	 - Install and inspect the Antigravity plugin for this workspace
+
+# docs/cli/tusk_antigravity_refs.md
+
+Source: https://raw.githubusercontent.com/germanamz/tusk/main/docs/cli/tusk_antigravity_refs.md
+
+## tusk antigravity refs
+
+Print the reminder the Antigravity plugin injects after an edit
+
+### Synopsis
+
+Print the reminder the plugin injects after Antigravity edits a file: the
+vault pages that name the file, or a directory above it, in inline code, a
+link, or a frontmatter value, with the lines and sections they name it in.
+
+Pages name paths through edge types that set paths = true in tusk.toml. The
+path may be absolute or relative to the current directory (the --workspace
+directory, when one is given); one outside the workspace prints nothing.
+
+It always exits 0.
+
+```
+tusk antigravity refs <path> [flags]
+```
+
+### Examples
+
+```
+  # Preview the reminder an edit to this file would trigger
+  tusk antigravity refs server/ledger/core/service.go
+```
+
+### Options
+
+```
+  -h, --help[=true|false]   help for refs
+      --max int             list at most N pages (default 5)
+```
+
+### Options inherited from parent commands
+
+```
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+```
+
+### SEE ALSO
+
+* [tusk antigravity](https://raw.githubusercontent.com/germanamz/tusk/main/docs/cli/tusk_antigravity.md)	 - Install and inspect the Antigravity plugin for this workspace
+
+# docs/cli/tusk_antigravity_status.md
+
+Source: https://raw.githubusercontent.com/germanamz/tusk/main/docs/cli/tusk_antigravity_status.md
+
+## tusk antigravity status
+
+Report the Antigravity plugin installed in this workspace
+
+### Synopsis
+
+Report whether the plugin is installed, the tusk version it was installed
+by against this binary's, the binary it runs and whether that resolves, and
+whether its hooks and vault skill are present.
+
+```
+tusk antigravity status [flags]
+```
+
+### Options
+
+```
+  -h, --help[=true|false]   help for status
+```
+
+### Options inherited from parent commands
+
+```
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+```
+
+### SEE ALSO
+
+* [tusk antigravity](https://raw.githubusercontent.com/germanamz/tusk/main/docs/cli/tusk_antigravity.md)	 - Install and inspect the Antigravity plugin for this workspace
+
+# docs/cli/tusk_antigravity_uninstall.md
+
+Source: https://raw.githubusercontent.com/germanamz/tusk/main/docs/cli/tusk_antigravity_uninstall.md
+
+## tusk antigravity uninstall
+
+Remove the Antigravity plugin from this workspace
+
+### Synopsis
+
+Remove <workspace>/.agents/plugins/tusk/ from this workspace.
+
+```
+tusk antigravity uninstall [flags]
+```
+
+### Options
+
+```
+  -h, --help[=true|false]   help for uninstall
+```
+
+### Options inherited from parent commands
+
+```
+  -v, --verbose[=true|false]   emit debug-level logs to stderr
+  -C, --workspace dir          run as if started in dir: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+```
+
+### SEE ALSO
+
+* [tusk antigravity](https://raw.githubusercontent.com/germanamz/tusk/main/docs/cli/tusk_antigravity.md)	 - Install and inspect the Antigravity plugin for this workspace
 
 # docs/cli/tusk_claude.md
 
@@ -2650,7 +2962,8 @@ without editing them. --no-adopt skips this and leaves untyped files out of
 the index.
 
 With --claude it also installs the Claude Code plugin, as "tusk claude
-install" does.
+install" does. With --antigravity it installs the Antigravity plugin, as
+"tusk antigravity install" does.
 
 Safe to run only once per directory: it refuses to overwrite an existing
 tusk.toml. After init, edit tusk.toml to declare your node/edge types, then
@@ -2676,8 +2989,9 @@ tusk init [flags]
   # Leave markdown without a type out of the index
   tusk init --name my-brain --no-adopt
 
-  # Create it and set up Claude Code sessions for it
+  # Create it and set up Claude Code or Antigravity sessions for it
   tusk init --name my-brain --claude
+  tusk init --name my-brain --antigravity
 
   # Verify the workspace is healthy
   tusk doctor
@@ -2686,10 +3000,11 @@ tusk init [flags]
 ### Options
 
 ```
-      --claude[=true|false]     also install the Claude Code plugin (see tusk claude install)
-  -h, --help[=true|false]       help for init
-      --name string             workspace name written into tusk.toml (default "my-brain")
-      --no-adopt[=true|false]   leave markdown without a type: out of the index instead of indexing it as notes
+      --antigravity[=true|false]   also install the Antigravity plugin (see tusk antigravity install)
+      --claude[=true|false]        also install the Claude Code plugin (see tusk claude install)
+  -h, --help[=true|false]          help for init
+      --name string                workspace name written into tusk.toml (default "my-brain")
+      --no-adopt[=true|false]      leave markdown without a type: out of the index instead of indexing it as notes
 ```
 
 ### Options inherited from parent commands

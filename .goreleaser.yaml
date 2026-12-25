@@ -87,6 +87,12 @@ homebrew_casks:
     # listed. TestGoreleaserCaskListsEveryManPage fails when `make docs` adds or
     # drops a page this list doesn't match.
     manpages:
+      - man/tusk-antigravity-context.1
+      - man/tusk-antigravity-install.1
+      - man/tusk-antigravity-refs.1
+      - man/tusk-antigravity-status.1
+      - man/tusk-antigravity-uninstall.1
+      - man/tusk-antigravity.1
       - man/tusk-claude-context.1
       - man/tusk-claude-install.1
       - man/tusk-claude-refs.1

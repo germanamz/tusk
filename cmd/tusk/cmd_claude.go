@@ -327,8 +327,6 @@ orientation alone. It always exits 0.`,
 }
 
 func runClaudeContext(cmd *cobra.Command, pluginVersion string, maxBytes int) error {
-	out := cmd.OutOrStdout()
-
 	if pluginVersion != "" && pluginVersion != version.Current {
 		_, _ = fmt.Fprintf(cmd.ErrOrStderr(), "tusk plugin is %s, binary is %s; run tusk claude install\n", pluginVersion, version.Current)
 	}
@@ -339,12 +337,19 @@ func runClaudeContext(cmd *cobra.Command, pluginVersion string, maxBytes int) er
 		return nil
 	}
 
+	_, _ = io.WriteString(cmd.OutOrStdout(), buildVaultContextBlock(cmd, ws, maxBytes))
+
+	return nil
+}
+
+// buildVaultContextBlock renders the orientation + [context] digest shared by
+// the Claude Code and Antigravity plugins. A broken tusk.toml yields a
+// one-line notice; a missing index yields the orientation alone.
+func buildVaultContextBlock(cmd *cobra.Command, ws *workspace.Workspace, maxBytes int) string {
 	loaded, loadErr := manifest.Load(ws.ManifestPath)
 
 	if loadErr != nil {
-		_, _ = fmt.Fprintf(out, "tusk.toml failed to load: %v\n", loadErr)
-
-		return nil
+		return fmt.Sprintf("tusk.toml failed to load: %v\n", loadErr)
 	}
 
 	// Declared types are read before the built-in sub-unit pack merges in, so
@@ -409,12 +414,10 @@ func runClaudeContext(cmd *cobra.Command, pluginVersion string, maxBytes int) er
 	block, fitErr := claudeplugin.Fit(orientation, sections, budget)
 
 	if fitErr != nil {
-		block = orientation + fmt.Sprintf("\nThe [context] digest is unavailable: %v\n", fitErr)
+		return orientation + fmt.Sprintf("\nThe [context] digest is unavailable: %v\n", fitErr)
 	}
 
-	_, _ = io.WriteString(out, block)
-
-	return nil
+	return block
 }
 
 // openIndexForClaude opens the index without the rebuild every other command

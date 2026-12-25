@@ -1,0 +1,9 @@
+{
+  "name": "tusk",
+  "displayName": "Tusk",
+  "version": __TUSK_PLUGIN_VERSION__,
+  "description": "Tusk vault context, edit reminders, vault skill, and MCP tools for Antigravity sessions",
+  "author": { "name": "Tusk" },
+  "homepage": "https://github.com/germanamz/tusk",
+  "repository": "https://github.com/germanamz/tusk"
+}

@@ -63,7 +63,8 @@ CONFIGURATION
                              for the "tusk web" graph view
     [context]                pinned, recent, include — shape the warm-context
                              digest produced by "tusk context"; max-bytes caps
-                             the block "tusk claude" hands Claude Code
+                             the block "tusk claude" and "tusk antigravity"
+                             hand a session
     [lease]                  ttl_seconds (default 60) for multi-instance
                              indexing
     [behaviors.<kind>]       manifest-declared behaviors
@@ -115,8 +116,9 @@ CONFIGURATION
   # Serve a vault from anywhere, e.g. for Claude Desktop
   tusk mcp --workspace ~/notes
 
-  # Give Claude Code sessions in this vault its digest and tools
+  # Give Claude Code or Antigravity sessions in this vault its digest and tools
   tusk claude install
+  tusk antigravity install
 
   # Run a read-only MCP instance that never drains the index
   TUSK_EMBED_WORKERS=0 tusk mcp
@@ -132,6 +134,7 @@ CONFIGURATION
 
 ### SEE ALSO
 
+* [tusk antigravity](tusk_antigravity.md)	 - Install and inspect the Antigravity plugin for this workspace
 * [tusk claude](tusk_claude.md)	 - Install and inspect the Claude Code plugin for this workspace
 * [tusk context](tusk_context.md)	 - Compose a warm-context digest from the manifest [context] block
 * [tusk doctor](tusk_doctor.md)	 - Check workspace and index health; exits 1 when an error is present
