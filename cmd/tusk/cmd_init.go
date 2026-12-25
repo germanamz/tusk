@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 
+	"github.com/germanamz/tusk/internal/antigravityplugin"
 	"github.com/germanamz/tusk/internal/claudeplugin"
 	"github.com/germanamz/tusk/internal/ignore"
 	"github.com/germanamz/tusk/internal/index"
@@ -42,9 +43,10 @@ const defaultGitignoreEntries = "\n# Tusk local index\n.tusk/\n"
 
 func newInitCmd() *cobra.Command {
 	var (
-		name       string
-		withClaude bool
-		noAdopt    bool
+		name            string
+		withClaude      bool
+		withAntigravity bool
+		noAdopt         bool
 	)
 
 	initCmd := &cobra.Command{
@@ -64,7 +66,8 @@ without editing them. --no-adopt skips this and leaves untyped files out of
 the index.
 
 With --claude it also installs the Claude Code plugin, as "tusk claude
-install" does.
+install" does. With --antigravity it installs the Antigravity plugin, as
+"tusk antigravity install" does.
 
 Safe to run only once per directory: it refuses to overwrite an existing
 tusk.toml. After init, edit tusk.toml to declare your node/edge types, then
@@ -82,8 +85,9 @@ and running "tusk reindex".`,
   # Leave markdown without a type out of the index
   tusk init --name my-brain --no-adopt
 
-  # Create it and set up Claude Code sessions for it
+  # Create it and set up Claude Code or Antigravity sessions for it
   tusk init --name my-brain --claude
+  tusk init --name my-brain --antigravity
 
   # Verify the workspace is healthy
   tusk doctor`,
@@ -156,20 +160,33 @@ and running "tusk reindex".`,
 				printAdoption(cmd, untyped)
 			}
 
-			if !withClaude {
-				return nil
+			if withClaude {
+				if installErr := runClaudeInstall(cmd.OutOrStdout(), claudeplugin.InstallOptions{
+					Root:    root,
+					Bin:     claudeplugin.DefaultBin,
+					Version: version.Current,
+				}); installErr != nil {
+					return installErr
+				}
 			}
 
-			return runClaudeInstall(cmd.OutOrStdout(), claudeplugin.InstallOptions{
-				Root:    root,
-				Bin:     claudeplugin.DefaultBin,
-				Version: version.Current,
-			})
+			if withAntigravity {
+				if installErr := runAntigravityInstall(cmd.OutOrStdout(), antigravityplugin.InstallOptions{
+					Root:    root,
+					Bin:     antigravityplugin.DefaultBin,
+					Version: version.Current,
+				}); installErr != nil {
+					return installErr
+				}
+			}
+
+			return nil
 		},
 	}
 
 	initCmd.Flags().StringVar(&name, "name", "my-brain", "workspace name written into tusk.toml")
 	initCmd.Flags().BoolVar(&withClaude, "claude", false, "also install the Claude Code plugin (see tusk claude install)")
+	initCmd.Flags().BoolVar(&withAntigravity, "antigravity", false, "also install the Antigravity plugin (see tusk antigravity install)")
 	initCmd.Flags().BoolVar(&noAdopt, "no-adopt", false, "leave markdown without a type: out of the index instead of indexing it as notes")
 
 	return initCmd

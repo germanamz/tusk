@@ -9,6 +9,12 @@ Edit the help strings, then run `make docs`.
 ## Commands
 
 - [`tusk`](tusk.md) — Local-first memory for agents: index a markdown + HTML vault into a graph
+  - [`tusk antigravity`](tusk_antigravity.md) — Install and inspect the Antigravity plugin for this workspace
+    - [`tusk antigravity context`](tusk_antigravity_context.md) — Print the context block the Antigravity plugin injects at session start
+    - [`tusk antigravity install`](tusk_antigravity_install.md) — Install the Antigravity plugin into this workspace
+    - [`tusk antigravity refs`](tusk_antigravity_refs.md) — Print the reminder the Antigravity plugin injects after an edit
+    - [`tusk antigravity status`](tusk_antigravity_status.md) — Report the Antigravity plugin installed in this workspace
+    - [`tusk antigravity uninstall`](tusk_antigravity_uninstall.md) — Remove the Antigravity plugin from this workspace
   - [`tusk claude`](tusk_claude.md) — Install and inspect the Claude Code plugin for this workspace
     - [`tusk claude context`](tusk_claude_context.md) — Print the context block the Claude Code plugin adds to a session
     - [`tusk claude install`](tusk_claude_install.md) — Install the Claude Code plugin into this workspace

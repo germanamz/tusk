@@ -22,7 +22,8 @@ without editing them. --no-adopt skips this and leaves untyped files out of
 the index.
 
 With --claude it also installs the Claude Code plugin, as "tusk claude
-install" does.
+install" does. With --antigravity it installs the Antigravity plugin, as
+"tusk antigravity install" does.
 
 Safe to run only once per directory: it refuses to overwrite an existing
 tusk.toml. After init, edit tusk.toml to declare your node/edge types, then
@@ -48,8 +49,9 @@ tusk init [flags]
   # Leave markdown without a type out of the index
   tusk init --name my-brain --no-adopt
 
-  # Create it and set up Claude Code sessions for it
+  # Create it and set up Claude Code or Antigravity sessions for it
   tusk init --name my-brain --claude
+  tusk init --name my-brain --antigravity
 
   # Verify the workspace is healthy
   tusk doctor
@@ -58,10 +60,11 @@ tusk init [flags]
 ### Options
 
 ```
-      --claude[=true|false]     also install the Claude Code plugin (see tusk claude install)
-  -h, --help[=true|false]       help for init
-      --name string             workspace name written into tusk.toml (default "my-brain")
-      --no-adopt[=true|false]   leave markdown without a type: out of the index instead of indexing it as notes
+      --antigravity[=true|false]   also install the Antigravity plugin (see tusk antigravity install)
+      --claude[=true|false]        also install the Claude Code plugin (see tusk claude install)
+  -h, --help[=true|false]          help for init
+      --name string                workspace name written into tusk.toml (default "my-brain")
+      --no-adopt[=true|false]      leave markdown without a type: out of the index instead of indexing it as notes
 ```
 
 ### Options inherited from parent commands

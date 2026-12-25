@@ -50,6 +50,17 @@ func TestRegistry_NoOrphanCobraCommands(test *testing.T) {
 		"claude status":    {},
 		"claude context":   {},
 		"claude refs":      {},
+		// Same for `antigravity`: installs the Antigravity workspace plugin
+		// and serves its lifecycle hooks. Agents read context and path refs
+		// through tusk_context and tusk_query.
+		"antigravity install":             {},
+		"antigravity uninstall":           {},
+		"antigravity status":              {},
+		"antigravity context":             {},
+		"antigravity refs":                {},
+		"antigravity hook session-start":  {},
+		"antigravity hook post-tool-use":  {},
+		"antigravity hook pre-invocation": {},
 		// `update` replaces the tusk binary itself. It operates on the
 		// installation, not on any workspace graph, and is deliberately
 		// absent from MCP: letting an agent swap the binary it is running

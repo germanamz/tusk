@@ -56,39 +56,13 @@ func runClaudeRefs(cmd *cobra.Command, rawPath string, limit int) error {
 		return nil
 	}
 
-	ws, findErr := workspace.Find(dir)
+	ws, target, ok := resolvePathRefTarget(dir, rawPath)
 
-	if findErr != nil {
+	if !ok {
 		return nil
 	}
 
-	loaded, loadErr := manifest.Load(ws.ManifestPath)
-
-	if loadErr != nil || len(manifest.PathEdgeTypeNames(loaded.EdgeTypes)) == 0 {
-		return nil
-	}
-
-	relative, inside := workspaceRelative(ws.Root, dir, rawPath)
-
-	if !inside {
-		return nil
-	}
-
-	target, clean := pathref.Clean(relative)
-
-	if !clean {
-		return nil
-	}
-
-	store, _ := openIndexForClaude(ws.IndexPath)
-
-	if store == nil {
-		return nil
-	}
-
-	defer store.Close()
-
-	pages, lookupErr := pagesNaming(store, target)
+	text, lookupErr := lookupPathRefs(ws, target, limit)
 
 	if lookupErr != nil {
 		_, _ = fmt.Fprintf(cmd.ErrOrStderr(), "tusk claude refs: %v\n", lookupErr)
@@ -96,9 +70,61 @@ func runClaudeRefs(cmd *cobra.Command, rawPath string, limit int) error {
 		return nil
 	}
 
-	_, _ = io.WriteString(cmd.OutOrStdout(), claudeplugin.Refs(target, pages, limit))
+	_, _ = io.WriteString(cmd.OutOrStdout(), text)
 
 	return nil
+}
+
+// resolvePathRefTarget locates the workspace enclosing dir, checks that its
+// manifest declares at least one paths = true edge type, and cleans rawPath
+// into a workspace-relative ref target. Returns ok = false when any check does
+// not apply.
+func resolvePathRefTarget(dir, rawPath string) (*workspace.Workspace, string, bool) {
+	ws, findErr := workspace.Find(dir)
+
+	if findErr != nil {
+		return nil, "", false
+	}
+
+	loaded, loadErr := manifest.Load(ws.ManifestPath)
+
+	if loadErr != nil || len(manifest.PathEdgeTypeNames(loaded.EdgeTypes)) == 0 {
+		return nil, "", false
+	}
+
+	relative, inside := workspaceRelative(ws.Root, dir, rawPath)
+
+	if !inside {
+		return nil, "", false
+	}
+
+	target, clean := pathref.Clean(relative)
+
+	if !clean {
+		return nil, "", false
+	}
+
+	return ws, target, true
+}
+
+// lookupPathRefs opens ws's index without rebuilding it and renders the edit
+// reminder for target, or "" when the index is missing or nothing names target.
+func lookupPathRefs(ws *workspace.Workspace, target string, limit int) (string, error) {
+	store, _ := openIndexForClaude(ws.IndexPath)
+
+	if store == nil {
+		return "", nil
+	}
+
+	defer store.Close()
+
+	pages, lookupErr := pagesNaming(store, target)
+
+	if lookupErr != nil {
+		return "", lookupErr
+	}
+
+	return claudeplugin.Refs(target, pages, limit), nil
 }
 
 // workspaceRelative makes rawPath (absolute, or relative to dir) relative to
