@@ -26,6 +26,7 @@ role driven   internal/index
 role driven   internal/lock
 role driven   internal/selfupdate
 role driven   internal/claudeplugin
+role driven   internal/antigravityplugin
 role driven   internal/workspace
 role driven   internal/checkexec
 

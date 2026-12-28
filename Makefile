@@ -3,7 +3,7 @@ BUILD_DIR := bin
 GO := go
 GOFLAGS := -v
 
-.PHONY: all build clean test test-race vet lint fmt help docs web frontend claude-plugin-check codex-plugin-check \
+.PHONY: all build clean test test-race vet lint fmt help docs web frontend claude-plugin-check codex-plugin-check antigravity-plugin-check \
         devcontainer-up devcontainer-rebuild devcontainer-shell \
         devcontainer-stop devcontainer-down devcontainer-nuke
 
@@ -71,6 +71,20 @@ claude-plugin-check: build
 codex-plugin-check: build
 	node plugins/check-codex.mjs
 
+# Local-only check of the Antigravity plugin `tusk antigravity install` writes:
+# installs it into a scratch vault, validates it strictly with `agy plugin
+# validate --strict`, and exercises its SessionStart, PostToolUse and
+# PreInvocation hooks from the plugin directory.
+antigravity-plugin-check: build
+	@command -v agy >/dev/null || { echo "agy CLI not installed"; exit 1; }
+	@scratch=$$(mktemp -d) && plugin=$$scratch/.agents/plugins/tusk && \
+	  ( cd $$scratch && $(CURDIR)/$(BUILD_DIR)/$(BINARY_NAME) init --name plugin-check >/dev/null && \
+	    $(CURDIR)/$(BUILD_DIR)/$(BINARY_NAME) antigravity install --bin $(CURDIR)/$(BUILD_DIR)/$(BINARY_NAME) >/dev/null ) && \
+	  agy plugin validate --strict $$plugin && \
+	  ( cd $$plugin && printf '{"conversationId":"check","cwd":"%s","hookEventName":"SessionStart"}\n' "$$scratch" | \
+	    $(CURDIR)/$(BUILD_DIR)/$(BINARY_NAME) antigravity hook session-start | grep -q '"injectSteps"' ); \
+	  status=$$?; rm -rf $$scratch; exit $$status
+
 help:
 	@echo "v1 Make targets:"
 	@echo "  build             — compile the tusk binary (stub until Plan 1b)"
@@ -82,6 +96,7 @@ help:
 	@echo "  docs              — regenerate man pages, the markdown CLI reference and llms-full.txt"
 	@echo "  claude-plugin-check — validate and test the Claude Code plugin (needs the claude CLI)"
 	@echo "  codex-plugin-check — test the Codex plugin (needs Codex CLI and Node.js)"
+	@echo "  antigravity-plugin-check — validate and test the Antigravity plugin (needs the agy CLI)"
 	@echo "  clean             — remove build artifacts"
 	@echo "  web               — build the unified web frontend into internal/webapp/dist"
 	@echo "  frontend          — build all committed frontend dists (web)"

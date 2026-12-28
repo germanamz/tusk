@@ -27,7 +27,8 @@ the index.
 
 .PP
 With --claude it also installs the Claude Code plugin, as "tusk claude
-install" does.
+install" does. With --antigravity it installs the Antigravity plugin, as
+"tusk antigravity install" does.
 
 .PP
 Safe to run only once per directory: it refuses to overwrite an existing
@@ -37,6 +38,10 @@ and running "tusk reindex".
 
 
 .SH OPTIONS
+\fB--antigravity\fP[=false]
+	also install the Antigravity plugin (see tusk antigravity install)
+
+.PP
 \fB--claude\fP[=false]
 	also install the Claude Code plugin (see tusk claude install)
 
@@ -76,8 +81,9 @@ and running "tusk reindex".
   # Leave markdown without a type out of the index
   tusk init --name my-brain --no-adopt
 
-  # Create it and set up Claude Code sessions for it
+  # Create it and set up Claude Code or Antigravity sessions for it
   tusk init --name my-brain --claude
+  tusk init --name my-brain --antigravity
 
   # Verify the workspace is healthy
   tusk doctor

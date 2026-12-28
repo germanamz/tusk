@@ -1,0 +1,62 @@
+.nh
+.TH "TUSK" "1" "Jul 2026" "Tusk" "Tusk Manual"
+
+.SH NAME
+tusk-antigravity-install - Install the Antigravity plugin into this workspace
+
+
+.SH SYNOPSIS
+\fBtusk antigravity install [flags]\fP
+
+
+.SH DESCRIPTION
+Write the tusk Antigravity plugin to /.agents/plugins/tusk/.
+
+.PP
+Antigravity auto-discovers plugins in .agents/plugins/ when a session opens in
+the workspace or any subdirectory, so no extra approval file is needed.
+
+.PP
+Re-running install is safe: it rewrites the files it owns. It refuses an
+\&.agents/plugins/tusk folder it did not write unless you pass --force.
+
+.PP
+The plugin runs the binary named by --bin, "tusk" on PATH by default. A
+relative path resolves against the workspace root; hooks.json rebases it from
+\&.agents/plugins/tusk automatically.
+
+
+.SH OPTIONS
+\fB--bin\fP="tusk"
+	tusk binary the plugin runs
+
+.PP
+\fB--force\fP[=false]
+	replace an .agents/plugins/tusk folder tusk did not write
+
+.PP
+\fB-h\fP, \fB--help\fP[=false]
+	help for install
+
+
+.SH OPTIONS INHERITED FROM PARENT COMMANDS
+\fB-v\fP, \fB--verbose\fP[=false]
+	emit debug-level logs to stderr
+
+.PP
+\fB-C\fP, \fB--workspace\fP=""
+	run as if started in \fBdir\fR: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+
+
+.SH EXAMPLE
+.EX
+  # Install for this workspace
+  tusk antigravity install
+
+  # Point the plugin at a locally built binary
+  tusk antigravity install --bin ./bin/tusk
+.EE
+
+
+.SH SEE ALSO
+\fBtusk-antigravity(1)\fP

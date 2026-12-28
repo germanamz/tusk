@@ -1,0 +1,53 @@
+.nh
+.TH "TUSK" "1" "Jul 2026" "Tusk" "Tusk Manual"
+
+.SH NAME
+tusk-antigravity - Install and inspect the Antigravity plugin for this workspace
+
+
+.SH SYNOPSIS
+\fBtusk antigravity [flags]\fP
+
+
+.SH DESCRIPTION
+Manage the Antigravity plugin tusk ships for this workspace.
+
+.PP
+The plugin lives at /.agents/plugins/tusk/, where Antigravity
+discovers and enables it automatically for sessions inside the workspace.
+It carries four things:
+.IP \(bu 2
+The tusk MCP server (mcp\fIconfig.json running "tusk mcp"), so the agent
+has the tusk\fP* tools.
+.IP \(bu 2
+The vault skill (skills/vault/SKILL.md) with workflows for querying,
+tracing path refs and updating notes.
+.IP \(bu 2
+A SessionStart hook that injects the vault orientation and [context]
+digest at session startup.
+.IP \(bu 2
+PostToolUse and PreInvocation hooks that remind the agent after it edits
+a file when vault pages name that file (edge types with paths = true).
+Each file is mentioned once per conversation.
+
+.PP
+Run "tusk antigravity install" once per workspace (or "tusk init --antigravity"),
+and again after upgrading tusk to refresh the plugin.
+
+
+.SH OPTIONS
+\fB-h\fP, \fB--help\fP[=false]
+	help for antigravity
+
+
+.SH OPTIONS INHERITED FROM PARENT COMMANDS
+\fB-v\fP, \fB--verbose\fP[=false]
+	emit debug-level logs to stderr
+
+.PP
+\fB-C\fP, \fB--workspace\fP=""
+	run as if started in \fBdir\fR: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+
+
+.SH SEE ALSO
+\fBtusk(1)\fP, \fBtusk-antigravity-context(1)\fP, \fBtusk-antigravity-install(1)\fP, \fBtusk-antigravity-refs(1)\fP, \fBtusk-antigravity-status(1)\fP, \fBtusk-antigravity-uninstall(1)\fP

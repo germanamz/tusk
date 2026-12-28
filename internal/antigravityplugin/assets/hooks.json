@@ -1,0 +1,30 @@
+{
+  "tusk": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": __TUSK_SESSION_START_CMD__,
+        "timeout": 5
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "edit_file|write_file|write_to_file|replace_file_content|multi_replace_file_content",
+        "hooks": [
+          {
+            "type": "command",
+            "command": __TUSK_POST_TOOL_USE_CMD__,
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": __TUSK_PRE_INVOCATION_CMD__,
+        "timeout": 3
+      }
+    ]
+  }
+}

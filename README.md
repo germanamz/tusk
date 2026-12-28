@@ -130,6 +130,14 @@ Pass `tusk init --no-adopt`, or delete `default-type` from `tusk.toml`, to index
 
 The server is `tusk mcp` over stdio. It finds the vault by walking up from the directory it starts in to the nearest `tusk.toml`. Clients that start it inside the vault need nothing else. For the rest, `--workspace` (or `-C`) names the vault and works from any directory. Without it, the server exits with `no tusk.toml in <dir> or any parent directory`.
 
+**Antigravity.** Run this in the vault:
+
+```bash
+tusk antigravity install
+```
+
+It installs a workspace plugin at `.agents/plugins/tusk/` that runs the MCP server, ships the `vault` skill, injects the vault orientation and `[context]` digest on session start, and reminds the agent of pages naming files it edits ([details](docs/guide/mcp.md#the-antigravity-plugin)).
+
 **Claude Code.** Run this in the vault:
 
 ```bash
@@ -195,7 +203,7 @@ None of these commands prompt.
 2. Create the workspace in the vault root: `tusk init --name <name>`. It exits 1 if `tusk.toml` already exists, which you can treat as already done. If the folder holds markdown without a `type:`, init adds the vault pack and sets `default-type = "note"` so those files index as notes, and says so in its output; `--no-adopt` skips this.
 3. Declare types, unless init already added the vault pack: `tusk pack add vault` adds note, meeting and decision types. Built-in packs ship inside tusk, so it works offline. It exits 1 if run twice (`--force` overwrites). Or write `[node-types.*]` in `tusk.toml` yourself.
 4. Index: `tusk reindex`. If its summary ends with `queued for embedding (embedding backend unavailable)`, Ollama isn't reachable or the model isn't pulled: the graph was built, and only semantic search is missing. It still exits 0.
-5. Connect the client as described in [Connect your agent](#connect-your-agent). For Claude Code, run `tusk claude install`.
+5. Connect the client as described in [Connect your agent](#connect-your-agent). For Claude Code, run `tusk claude install`; for Antigravity, run `tusk antigravity install`.
 6. Verify: `tusk status` prints node counts by type, so non-zero counts mean files were indexed. `tusk doctor` exits 0 when the vault is healthy and 1 when an error is present, listing errors first.
 
 Commands exit 0 on success and non-zero on failure. `tusk query`, `node list`, `node get`, `edge list`, `context` and `run` take `--json`. `tusk reset` asks for confirmation unless you pass `--yes`. Once the MCP server is connected, use the `tusk_*` tools instead of the shell, and call `tusk_help` for the filter grammar and workflows.
@@ -227,7 +235,7 @@ A prompt you can paste into your agent:
 - [Querying](docs/guide/querying.md): the filter grammar, semantic search, embedding settings
 - [Rules and doctor](docs/guide/rules-and-doctor.md): health checks, conventions, CI
 - [Benchmarks](docs/guide/benchmarks.md): what an agent spends answering with `tusk_query` against grep and read
-- [MCP server and agent plugins](docs/guide/mcp.md): the server, Codex and Claude Code plugins, the tool list
+- [MCP server and agent plugins](docs/guide/mcp.md): the server, Antigravity, Codex and Claude Code plugins, the tool list
 - [CLI reference](docs/cli/README.md) and [workflows](docs/cli/workflows.md); man pages are in [`man/`](man/) (`man -M man tusk` after cloning)
 - [PRODUCT.md](PRODUCT.md): what tusk is for, and its design principles
 - [llms.txt](llms.txt): these docs, indexed for agents, and [llms-full.txt](llms-full.txt), all of them in one file

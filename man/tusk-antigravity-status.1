@@ -1,0 +1,33 @@
+.nh
+.TH "TUSK" "1" "Jul 2026" "Tusk" "Tusk Manual"
+
+.SH NAME
+tusk-antigravity-status - Report the Antigravity plugin installed in this workspace
+
+
+.SH SYNOPSIS
+\fBtusk antigravity status [flags]\fP
+
+
+.SH DESCRIPTION
+Report whether the plugin is installed, the tusk version it was installed
+by against this binary's, the binary it runs and whether that resolves, and
+whether its hooks and vault skill are present.
+
+
+.SH OPTIONS
+\fB-h\fP, \fB--help\fP[=false]
+	help for status
+
+
+.SH OPTIONS INHERITED FROM PARENT COMMANDS
+\fB-v\fP, \fB--verbose\fP[=false]
+	emit debug-level logs to stderr
+
+.PP
+\fB-C\fP, \fB--workspace\fP=""
+	run as if started in \fBdir\fR: find tusk.toml from there instead of the working directory (default $TUSK_WORKSPACE)
+
+
+.SH SEE ALSO
+\fBtusk-antigravity(1)\fP
