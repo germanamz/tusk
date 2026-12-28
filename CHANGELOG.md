@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.12.1](https://github.com/germanamz/tusk/compare/v2.12.0...v2.12.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* **plugin:** clarify lazy-loaded MCP tools in orientation and vault skill ([#896](https://github.com/germanamz/tusk/issues/896)) ([926f4fb](https://github.com/germanamz/tusk/commit/926f4fba12898ca1fd28559a7c16fad7c6955c92))
+
 ## [2.12.0](https://github.com/germanamz/tusk/compare/v2.11.0...v2.12.0) (2026-12-28)
 
 
