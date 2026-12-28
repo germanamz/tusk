@@ -6,8 +6,10 @@ description: Use for Tusk vault questions and edits, or when a project has tusk.
 # Work with a Tusk vault
 
 Use the plugin's `tusk_*` MCP tools. They share a warm index and track file edits.
-Check the vault root in the tool description before writing. If the tools are
-missing, check that Antigravity started inside the intended vault and can find
+In hosts that lazy-load MCP tools, look under the `tusk` MCP server and invoke
+them through the MCP tool caller rather than expecting top-level built-in tools.
+Check the vault root in the MCP server instructions before writing. If the server
+is missing, check that Antigravity started inside the intended vault and can find
 `tusk` on PATH. Avoid initializing a new vault to work around a connection error.
 
 ## Find evidence

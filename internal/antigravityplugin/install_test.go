@@ -130,8 +130,14 @@ func TestInstall_WritesPluginWithSubstitutions(test *testing.T) {
 
 	skill := readFile(test, filepath.Join(dir, "skills", "vault", "SKILL.md"))
 
-	if !strings.Contains(skill, "name: vault") || !strings.Contains(skill, "tusk_query") {
-		test.Errorf("SKILL.md missing expected frontmatter or content:\n%s", skill)
+	for _, want := range []string{"name: vault", "tusk_query", "MCP server instructions", "lazy-load MCP tools"} {
+		if !strings.Contains(skill, want) {
+			test.Errorf("SKILL.md missing %q:\n%s", want, skill)
+		}
+	}
+
+	if strings.Contains(skill, "tool description") {
+		test.Errorf("SKILL.md should reference MCP server instructions, not tool description:\n%s", skill)
 	}
 }
 

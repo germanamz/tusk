@@ -53,7 +53,7 @@ func Orientation(snap Snapshot) string {
 	var builder strings.Builder
 
 	fmt.Fprintf(&builder, "This project is a tusk vault (%q): its markdown files are indexed as a typed graph.\n", snap.Name)
-	builder.WriteString("Use the tusk_* tools to query it before grepping files.\n")
+	builder.WriteString("Use the tusk_* MCP tools (e.g. tusk_query, tusk_context, tusk_status) to query it before grepping files.\n")
 	builder.WriteString("Node types: " + nodeTypesLine(snap) + "\n")
 
 	if line := edgesLine(snap); line != "" {
