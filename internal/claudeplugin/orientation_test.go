@@ -20,7 +20,7 @@ func TestOrientation_ReadyIndex(test *testing.T) {
 	})
 
 	want := `This project is a tusk vault ("my-brain"): its markdown files are indexed as a typed graph.
-Use the tusk_* tools to query it before grepping files.
+Use the tusk_* MCP tools (e.g. tusk_query, tusk_context, tusk_status) to query it before grepping files.
 Node types: package 29 · note 5 · person 1
 Edges: 706 · depends-on, references, relates-to
 Aliases (tusk_run):
