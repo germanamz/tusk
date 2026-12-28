@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.12.0](https://github.com/germanamz/tusk/compare/v2.11.0...v2.12.0) (2026-12-28)
+
+
+### Features
+
+* **antigravity:** add workspace plugin installer and lifecycle hooks ([#892](https://github.com/germanamz/tusk/issues/892)) ([293d633](https://github.com/germanamz/tusk/commit/293d633bae0bbe960b1c24f4ca53a83db03ec224))
+
 ## [2.11.0](https://github.com/germanamz/tusk/compare/v2.10.0...v2.11.0) (2026-12-21)
 
 
